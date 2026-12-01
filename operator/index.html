@@ -54,7 +54,7 @@ main{padding:12px 14px;max-width:1200px;margin:auto;display:grid;grid-template-c
 .num{font-size:22px;font-weight:800}
 .badge{font-size:11px;font-weight:800;padding:4px 8px;border-radius:8px;text-transform:uppercase;letter-spacing:.3px}
 .b-new{background:var(--or);color:#111}.b-accepted{background:var(--bl);color:#fff}.b-cooking{background:var(--yl);color:#111}
-.b-delivery{background:#8b5cf6;color:#fff}.b-done{background:var(--gr);color:#fff}.b-cancelled{background:#444;color:#ddd}
+.b-ready{background:#14b8a6;color:#fff}.b-delivery{background:#8b5cf6;color:#fff}.b-done{background:var(--gr);color:#fff}.b-cancelled{background:#444;color:#ddd}
 .time{margin-left:auto;text-align:right;font-size:12px;color:var(--mu)}.time b{display:block;color:var(--tx);font-size:14px}
 .cl{font-size:14px;line-height:1.6;border-top:1px solid var(--line);padding-top:10px}
 .cl a{color:var(--or);font-weight:700;text-decoration:none}
@@ -152,7 +152,7 @@ main{padding:12px 14px;max-width:1200px;margin:auto;display:grid;grid-template-c
 
 <script src="../js/config.js?v=51d40600"></script>
 <script type="module">
-import * as S from "../js/store.js?v=7153414c";
+import * as S from "../js/store.js?v=5a668d6c";
 
 const T = {
  ru:{opTitle:"Приложение оператора",enter:"Войти",email:"Логин",pass:"Пароль",badLogin:"Неверный логин или пароль",
@@ -160,9 +160,9 @@ const T = {
   open:"Принимаем заказы",closed:"Приём закрыт",soundOff:"Звук выключен — нажмите, чтобы слышать новые заказы",soundOn:"Включить звук",
   ordersToday:"заказов сегодня",revToday:"лей сегодня",avgCheck:"средний чек",
   t_new:"Новые",t_work:"В работе",t_done:"Готовые",t_stop:"Стоп-лист",t_rec:"⭐ Рекомендуем",t_price:"💰 Цены",prHint:"Измените цену и нажмите Enter или нажмите в другое место — на сайте цена обновится сразу. Изменённые цены выделены жёлтым, ↺ возвращает цену из меню.",prSearch:"Поиск блюда…",prWas:"в меню:",prSaved:"Цена сохранена — на сайте обновится сразу",prBad:"Введите цену от 1 до 10000",prResetAll:"Вернуть все цены из меню",prResetQ:"Вернуть все цены из меню?",prResetP:"Все изменённые цены вернутся к ценам из меню.",prChanged:"Изменено цен:",lkTitle:"🔒 Цены защищены паролем",lkHint:"Введите пароль для цен. Доступ откроется на 15 минут или пока вы не уйдёте с этой вкладки.",lkPh:"Пароль для цен",lkBtn:"Открыть",lkBad:"Неверный пароль",lkWait:"Слишком много попыток — подождите 15 минут",lkUnset:"Пароль для цен ещё не задан. Добавьте его в файл api/config.php на хостинге (см. инструкцию), потом обновите страницу.",lkLock:"🔒 Закрыть",lkLeft:"Открыто ещё",lkMin:"мин",lkExp:"Доступ к ценам закрыт — введите пароль снова",prOk:"Вернуть",recHint:"Эти блюда показываются на сайте в блоке «Рекомендуем», в этом порядке. Лучше 4–8 блюд. Нажмите ☆ у блюда, чтобы добавить или убрать.",recNow:"Сейчас на сайте",recAll:"Все блюда",recEmpty:"Блок «Рекомендуем» скрыт — выберите блюда ниже.",recReset:"Вернуть как было",recUp:"Выше",recDown:"Ниже",recDel:"Убрать",recSaved:"Сохранено — на сайте обновится сразу",
-  s_new:"Новый",s_accepted:"Принят",s_cooking:"Готовится",s_delivery:"В пути",s_done:"Выполнен",s_cancelled:"Отменён",
+  s_new:"Новый",s_accepted:"Принят",s_cooking:"Готовится",s_ready:"Приготовлен",s_delivery:"В пути",s_done:"Выполнен",s_cancelled:"Отменён",
   delivery:"🛵 Доставка",pickup:"🏃 Самовывоз",min:"мин назад",now:"только что",
-  a_accept:"✓ Принять",a_cook:"🍳 Готовится",rdQ:"Через сколько заказ #{n} будет готов?",rdP:"Время уйдёт курьерам в Telegram, чтобы курьер подъехал вовремя.",rdMin:"мин",rdAt:"Будет готов к",rdGo:"🍳 Готовится · отправить",rdBack:"Отмена",rdCard:"⏱ Готов к",a_deliv:"🛵 Отправить",a_ready:"✓ Выдан",a_done:"✓ Доставлен",a_cancel:"Отменить",
+  a_accept:"✓ Принять",a_cook:"🍳 Готовится",a_cooked:"🍽 Приготовлен",rdQ:"Через сколько заказ #{n} будет готов?",rdP:"Время уйдёт курьерам в Telegram, чтобы курьер подъехал вовремя.",rdMin:"мин",rdAt:"Будет готов к",rdGo:"🍳 Готовится · отправить",rdBack:"Отмена",rdCard:"⏱ Готов к",a_deliv:"🛵 Отправить",a_ready:"✓ Выдан",a_done:"✓ Доставлен",a_cancel:"Отменить",
   cancelQ:"Отменить заказ #{n}?",cancelP:"Позвоните клиенту и предупредите об отмене.",yes:"Да, отменить",no:"Нет",
   closeQ:"Остановить приём заказов?",closeP:"Клиенты увидят на сайте, что заказы временно не принимаются.",stopBtn:"Остановить",
   emptyNew:"Новых заказов нет. Когда клиент оформит заказ, он появится здесь со звуком.",emptyWork:"Нет заказов в работе",emptyDone:"Сегодня ещё нет выполненных заказов",
@@ -173,9 +173,9 @@ const T = {
   open:"Primim comenzi",closed:"Comenzi oprite",soundOff:"Sunetul e oprit — apăsați ca să auziți comenzile noi",soundOn:"Pornește sunetul",
   ordersToday:"comenzi azi",revToday:"lei azi",avgCheck:"bon mediu",
   t_new:"Noi",t_work:"În lucru",t_done:"Finalizate",t_stop:"Stop-listă",t_rec:"⭐ Recomandăm",t_price:"💰 Prețuri",prHint:"Schimbați prețul și apăsați Enter sau atingeți în altă parte — pe site prețul se actualizează imediat. Prețurile schimbate sunt evidențiate cu galben, ↺ revine la prețul din meniu.",prSearch:"Căutare preparat…",prWas:"în meniu:",prSaved:"Preț salvat — pe site se actualizează imediat",prBad:"Introduceți un preț între 1 și 10000",prResetAll:"Revino la prețurile din meniu",prResetQ:"Reveniți la toate prețurile din meniu?",prResetP:"Toate prețurile schimbate vor reveni la cele din meniu.",prChanged:"Prețuri schimbate:",lkTitle:"🔒 Prețurile sunt protejate cu parolă",lkHint:"Introduceți parola pentru prețuri. Accesul se deschide pentru 15 minute sau până ieșiți din această filă.",lkPh:"Parola pentru prețuri",lkBtn:"Deschide",lkBad:"Parolă greșită",lkWait:"Prea multe încercări — așteptați 15 minute",lkUnset:"Parola pentru prețuri nu este setată încă. Adăugați-o în fișierul api/config.php pe hosting, apoi reîncărcați pagina.",lkLock:"🔒 Închide",lkLeft:"Deschis încă",lkMin:"min",lkExp:"Accesul la prețuri s-a închis — introduceți parola din nou",prOk:"Revino",recHint:"Aceste preparate apar pe site în blocul «Recomandăm», în această ordine. Ideal 4–8 preparate. Apăsați ☆ ca să adăugați sau să scoateți.",recNow:"Acum pe site",recAll:"Toate preparatele",recEmpty:"Blocul «Recomandăm» e ascuns — alegeți preparate mai jos.",recReset:"Revino la implicit",recUp:"Mai sus",recDown:"Mai jos",recDel:"Scoate",recSaved:"Salvat — pe site se actualizează imediat",
-  s_new:"Nouă",s_accepted:"Acceptată",s_cooking:"Se gătește",s_delivery:"În livrare",s_done:"Finalizată",s_cancelled:"Anulată",
+  s_new:"Nouă",s_accepted:"Acceptată",s_cooking:"Se gătește",s_ready:"Pregătită",s_delivery:"În livrare",s_done:"Finalizată",s_cancelled:"Anulată",
   delivery:"🛵 Livrare",pickup:"🏃 Ridicare",min:"min în urmă",now:"chiar acum",
-  a_accept:"✓ Acceptă",a_cook:"🍳 Se gătește",rdQ:"În cât timp va fi gata comanda #{n}?",rdP:"Ora ajunge la curieri în Telegram, ca să vină la timp.",rdMin:"min",rdAt:"Gata la",rdGo:"🍳 Se gătește · trimite",rdBack:"Anulează",rdCard:"⏱ Gata la",a_deliv:"🛵 Trimite",a_ready:"✓ Ridicată",a_done:"✓ Livrată",a_cancel:"Anulează",
+  a_accept:"✓ Acceptă",a_cook:"🍳 Se gătește",a_cooked:"🍽 Pregătită",rdQ:"În cât timp va fi gata comanda #{n}?",rdP:"Ora ajunge la curieri în Telegram, ca să vină la timp.",rdMin:"min",rdAt:"Gata la",rdGo:"🍳 Se gătește · trimite",rdBack:"Anulează",rdCard:"⏱ Gata la",a_deliv:"🛵 Trimite",a_ready:"✓ Ridicată",a_done:"✓ Livrată",a_cancel:"Anulează",
   cancelQ:"Anulați comanda #{n}?",cancelP:"Sunați clientul și anunțați-l despre anulare.",yes:"Da, anulează",no:"Nu",
   closeQ:"Opriți primirea comenzilor?",closeP:"Clienții vor vedea pe site că momentan nu se primesc comenzi.",stopBtn:"Oprește",
   emptyNew:"Nu sunt comenzi noi. Când un client comandă, comanda apare aici cu sunet.",emptyWork:"Nu sunt comenzi în lucru",emptyDone:"Azi încă nu sunt comenzi finalizate",
@@ -259,7 +259,7 @@ S.onAuth((u) => {
 });
 
 /* ---------- отрисовка ---------- */
-const GROUP = { new: ["new"], work: ["accepted", "cooking", "delivery"], done: ["done", "cancelled"] };
+const GROUP = { new: ["new"], work: ["accepted", "cooking", "ready", "delivery"], done: ["done", "cancelled"] };
 function renderAll() {
   if ($("app").classList.contains("hide")) return;
   // не перерисовывать, пока оператор вводит цену
@@ -299,9 +299,10 @@ function card(o) {
   const acts = [];
   if (o.status === "new") acts.push(["accepted", "g", "a_accept"]);
   if (o.status === "accepted") acts.push(["cooking", "y", "a_cook"]);
-  if (o.status === "cooking") acts.push(o.mode === "delivery" ? ["delivery", "v", "a_deliv"] : ["done", "g", "a_ready"]);
+  if (o.status === "cooking") acts.push(["ready", "g", "a_cooked"]);
+  if (o.status === "ready") acts.push(o.mode === "delivery" ? ["delivery", "v", "a_deliv"] : ["done", "g", "a_ready"]);
   if (o.status === "delivery") acts.push(["done", "g", "a_done"]);
-  const canCancel = ["new", "accepted", "cooking", "delivery"].includes(o.status);
+  const canCancel = ["new", "accepted", "cooking", "ready", "delivery"].includes(o.status);
   const tel = String(o.phone || "").replace(/[^\d+]/g, "");
   return `<div class="o ${o.status === "new" ? "new" : ""}">
    <div class="oh"><span class="num">#${o.num}</span><span class="badge b-${o.status}">${t("s_" + o.status)}</span>
@@ -311,7 +312,7 @@ function card(o) {
    <div class="tags">${clientTag(o)}</div>
    <div class="pay">${t("pays")[o.pay || "cash"] || o.pay}</div>
    ${o.courier ? `<div class="pay" style="background:#1d5b34">🛵 ${t("courier")}: ${esc(o.courier.name)}${o.courier.username ? " (@" + esc(o.courier.username) + ")" : ""}${o.courier.doneAt ? " · 📦 " + t("delivered") + " " + new Date(o.courier.doneAt).toLocaleTimeString("ro-MD", { hour: "2-digit", minute: "2-digit" }) : ""}</div>` : ""}
-   ${o.readyAt && ["cooking", "delivery"].includes(o.status) ? `<div class="pay" style="background:#5b4a12">${t("rdCard")} ${hm(o.readyAt)}</div>` : ""}
+   ${o.readyAt && o.status === "cooking" ? `<div class="pay" style="background:#5b4a12">${t("rdCard")} ${hm(o.readyAt)}</div>` : ""}
    ${o.comment ? `<div class="com">💬 ${esc(o.comment)}</div>` : ""}
    <div class="its">${(o.items || []).map((i) => `<div class="it"><span class="q">${i.q}×</span><span>${esc(i.n)}</span><span class="p">${i.p * i.q}</span></div>`).join("")}</div>
    ${o.zone === "other" && !o.deliveryFee && !o.loc ? `<div class="com">⚠️ ${t("feeConfirm")}</div>` : ""}${o.mode === "delivery" && o.zone === "city" && o.subtotal < ((window.RESTAURANT.delivery.city||{}).freeFrom||0) && !o.deliveryFee ? `<div class="com">⚠️ ${t("feeSmall")}</div>` : ""}${o.deliveryFee ? `<div class="sub"><span>${t("subtotal")}</span><span>${o.subtotal} ${t("lei")}</span></div><div class="sub"><span>${t("fee")}${o.zone === "other" && !o.loc ? " (" + t("from") + ")" : ""}</span><span>${o.deliveryFee} ${t("lei")}</span></div>` : ""}

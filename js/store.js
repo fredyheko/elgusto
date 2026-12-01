@@ -8,7 +8,7 @@ const cfg = window.FIREBASE_CONFIG || {};
 const API = window.API_URL || "";
 export const LIVE = !!API || !!cfg.apiKey;
 
-export const STATUSES = ["new", "accepted", "cooking", "delivery", "done", "cancelled"];
+export const STATUSES = ["new", "accepted", "cooking", "ready", "delivery", "done", "cancelled"];
 
 let fb = null; // {db, auth, m: firestore module, a: auth module}
 

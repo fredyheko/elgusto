@@ -498,7 +498,7 @@
 <noscript><div class="closed show">Для онлайн-заказа включите JavaScript или позвоните: <a href="tel:+37360465059">060 46 50 59</a></div></noscript>
 <script src="../js/config.js?v=51d40600"></script>
 <script type="module">
-import * as S from "../js/store.js?v=7153414c";
+import * as S from "../js/store.js?v=5a668d6c";
 const BASE = document.documentElement.dataset.base || "";
 const PAGE_L = document.documentElement.lang === "ru" ? "ru" : "ro";
 const R = window.RESTAURANT, ALLCATS = window.CATEGORIES, MENU = window.MENU, D = R.delivery, AD = window.ADDONS || { sauces: [], kebabExtras: [], offer: {} };
@@ -532,7 +532,7 @@ ro:{h1:'Burgeri, kebab, sushi și bucătărie asiatică',
  errLim:'Ați trimis deja mai multe comenzi în ultima oră. Pentru o comandă nouă sunați-ne: ',errBlk:'Nu putem primi comanda online de pe acest număr. Sunați-ne: ',errPh:'Verificați numărul de telefon (ex.: 069 123 456).',errNet:'Nu s-a putut trimite comanda. Verificați internetul sau sunați-ne: ',
  send:'Trimite comanda',sending:'Se trimite…',closedNow:`Acum nu primim comenzi online. Program: zilnic ${H}. Precomenzi: `,paused:'Momentan nu primim comenzi online. Sunați-ne: ',
  thanks:'Mulțumim',got:(n)=>`Comanda #${n} a fost trimisă.`,callSoon:'Operatorul vă sună în câteva minute pentru confirmare.',
- st:{new:'Comandă trimisă',accepted:'Acceptată',cooking:'Se pregătește',delivery:'În drum spre dvs.',pickupReady:'Gata — vă așteptăm',done:'Livrată. Poftă bună!',doneP:'Ridicată. Poftă bună!'},
+ st:{new:'Comandă trimisă',accepted:'Acceptată',cooking:'Se pregătește',ready:'Pregătită',delivery:'În drum spre dvs.',pickupReady:'Gata — vă așteptăm',done:'Livrată. Poftă bună!',doneP:'Ridicată. Poftă bună!'},
  cancelled:`Comanda a fost anulată. Pentru detalii sunați: `,close:'Închide',newOrder:'Comandă nouă',lastO:(n,s)=>`🧾 Comanda #${n}: ${s} ›`,
  cats:{},questions:'Întrebări? Sunați: ',adT:(n)=>`Adaugi un sos la ${n}?`,adTK:(n)=>`Ce adaugi la ${n}?`,adSauces:'Sosuri',adExtras:'Adaosuri în kebab',adDone:'Gata',adNo:'Fără sos',adCart:'Sosuri la comandă',adIn:'în coș'},
 ru:{h1:'Бургеры, кебабы, суши и азиатская кухня',
@@ -555,7 +555,7 @@ ru:{h1:'Бургеры, кебабы, суши и азиатская кухня'
  errLim:'С этого номера уже было несколько заказов за последний час. Для нового заказа позвоните нам: ',errBlk:'С этого номера мы не можем принять заказ онлайн. Позвоните нам: ',errPh:'Проверьте номер телефона (напр.: 069 123 456).',errNet:'Не удалось отправить заказ. Проверьте интернет или позвоните нам: ',
  send:'Отправить заказ',sending:'Отправляем…',closedNow:`Сейчас заказы онлайн не принимаются. Часы работы: ежедневно ${H}. Предзаказ: `,paused:'Сейчас заказы онлайн не принимаются. Позвоните нам: ',
  thanks:'Спасибо',got:(n)=>`Заказ #${n} отправлен.`,callSoon:'Оператор перезвонит в течение нескольких минут для подтверждения.',
- st:{new:'Заказ отправлен',accepted:'Принят',cooking:'Готовится',delivery:'Едет к вам',pickupReady:'Готов — ждём вас',done:'Доставлен. Приятного аппетита!',doneP:'Выдан. Приятного аппетита!'},
+ st:{new:'Заказ отправлен',accepted:'Принят',cooking:'Готовится',ready:'Приготовлен',delivery:'Едет к вам',pickupReady:'Готов — ждём вас',done:'Доставлен. Приятного аппетита!',doneP:'Выдан. Приятного аппетита!'},
  cancelled:`Заказ отменён. Подробности по телефону: `,close:'Закрыть',newOrder:'Новый заказ',lastO:(n,s)=>`🧾 Заказ #${n}: ${s} ›`,
  cats:{},questions:'Вопросы? Звоните: ',adT:(n)=>`Добавить соус к «${n}»?`,adTK:(n)=>`Что добавить к «${n}»?`,adSauces:'Соусы',adExtras:'Добавки в кебаб',adDone:'Готово',adNo:'Без соуса',adCart:'Соусы к заказу',adIn:'в корзине'}};
 ALLCATS.forEach((c) => { T.ro.cats[c.id] = c.ro; T.ru.cats[c.id] = c.ru; });
@@ -824,9 +824,9 @@ window.send = async function () {
 let trackId = null, trackOff = null, lastId = null, lastOrder = null;
 function steps(o) {
   const pick = o.mode === "pickup";
-  const seq = pick ? ["new", "accepted", "cooking", "done"] : ["new", "accepted", "cooking", "delivery", "done"];
-  const label = (s) => s === "done" ? (pick ? t("st").doneP : t("st").done) : s === "cooking" && pick && o.status === "cooking" ? t("st").cooking : t("st")[s];
-  const icons = { new: "📨", accepted: "✓", cooking: "🍳", delivery: "🛵", done: "🎉" };
+  const seq = pick ? ["new", "accepted", "cooking", "ready", "done"] : ["new", "accepted", "cooking", "ready", "delivery", "done"];
+  const label = (s) => s === "done" ? (pick ? t("st").doneP : t("st").done) : s === "ready" && pick ? t("st").pickupReady : t("st")[s];
+  const icons = { new: "📨", accepted: "✓", cooking: "🍳", ready: "🍽", delivery: "🛵", done: "🎉" };
   const idx = seq.indexOf(o.status);
   return `<div class="track">${seq.map((s, i) => `<div class="st ${i <= idx ? "on" : ""} ${i === idx && s !== "done" ? "cur" : ""}"><i>${icons[s]}</i><b>${label(s)}</b></div>`).join("")}</div>`;
 }
@@ -852,7 +852,7 @@ function updLast() {
   const show = o && !["done", "cancelled"].includes(o.status) && !$("ov").classList.contains("show");
   b.classList.toggle("show", !!show);
   b.style.bottom = count() ? "" : "calc(14px + env(safe-area-inset-bottom))";
-  if (show) b.textContent = t("lastO")(o.num, o.status === "done" ? "" : (o.mode === "pickup" && o.status === "cooking" ? t("st").cooking : t("st")[o.status]));
+  if (show) b.textContent = t("lastO")(o.num, o.status === "done" ? "" : (o.mode === "pickup" && o.status === "ready" ? t("st").pickupReady : t("st")[o.status]));
 }
 // восстановить последний заказ (до 12 часов)
 try {

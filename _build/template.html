@@ -52,7 +52,7 @@
   <div class="fb" id="fb"></div>
 </div>
 <footer><div class="soc" id="soc"></div><span id="foot"></span>
-  <div class="credit">Site: <a href="#" rel="nofollow">Nodo</a></div></footer>
+  <div class="credit" data-i="credit"></div></footer>
 
 <div class="addon" id="addon"></div>
 <button class="lastord" id="lastord"></button>
@@ -88,6 +88,7 @@ ro:{h1:'Burgeri, kebab, sushi și bucătărie asiatică',
  i1:`<b>📍 Adresa</b>${R.address.ro}<br>📞 <a href="tel:${tel}">${R.phone}</a> <span style="color:var(--mu)">(precomandă și livrare)</span>`,
  i2:`<b>🕒 Program</b>Zilnic, ${H}`,
  i3:`<b>🛵 Livrare</b>În ${R.city.ro} — gratuit pentru comenzi de la ${D.city.freeFrom} lei, pentru comenzi mai mici — ${D.city.feeBelow == null ? "cu plată (costul îl confirmă operatorul)" : D.city.feeBelow + " lei"}.<br>În alte localități — după tarif; pentru comenzi de la ${D.other.discountFrom} lei livrarea e cu ${D.other.discount} lei mai ieftină.`,
+ credit:'Site creat de <a href="https://nodo.md" target="_blank" rel="noopener">Nodo</a>',
  fbT:'Reclamații și sugestii',fbP:'Ceva n-a mers bine sau aveți o idee? Scrieți-ne — citim fiecare mesaj.',
  fbKinds:{complaint:'😕 Reclamație',wish:'💡 Sugestie',thanks:'❤️ Mulțumire'},fbText:'Mesajul',fbTextP:'Descrieți ce s-a întâmplat sau ce ați dori',
  fbName:'Nume (opțional)',fbPhone:'Telefon (opțional, ca să vă răspundem)',fbNum:'Nr. comenzii (opțional)',fbSend:'Trimite',fbSending:'Se trimite…',
@@ -115,6 +116,7 @@ ru:{h1:'Бургеры, кебабы, суши и азиатская кухня'
  i1:`<b>📍 Адрес</b>${R.address.ru}<br>📞 <a href="tel:${tel}">${R.phone}</a> <span style="color:var(--mu)">(предзаказ и доставка)</span>`,
  i2:`<b>🕒 Часы работы</b>Ежедневно, ${H}`,
  i3:`<b>🛵 Доставка</b>По городу ${R.city.ru} — бесплатно при заказе от ${D.city.freeFrom} лей, на меньшую сумму — ${D.city.feeBelow == null ? "платно (стоимость подтвердит оператор)" : D.city.feeBelow + " лей"}.<br>В другие сёла — по тарифу; при заказе от ${D.other.discountFrom} лей доставка на ${D.other.discount} лей дешевле.`,
+ credit:'Сайт создан <a href="https://nodo.md" target="_blank" rel="noopener">Nodo</a>',
  fbT:'Жалобы и пожелания',fbP:'Что-то пошло не так или есть идея? Напишите нам — мы читаем каждое сообщение.',
  fbKinds:{complaint:'😕 Жалоба',wish:'💡 Пожелание',thanks:'❤️ Благодарность'},fbText:'Сообщение',fbTextP:'Опишите, что случилось или что бы вы хотели',
  fbName:'Имя (необязательно)',fbPhone:'Телефон (необязательно, чтобы мы ответили)',fbNum:'Номер заказа (необязательно)',fbSend:'Отправить',fbSending:'Отправляем…',

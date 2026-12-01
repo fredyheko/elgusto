@@ -495,7 +495,7 @@
   <button class="cta" id="fbb" type="button" onclick="fbSend()">Trimite</button></div>
 </div>
 <footer><div class="soc" id="soc"><a href="https://www.facebook.com/share/1Vk7RXLr7c/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"></path></svg><span>Facebook</span></a></div><span id="foot"><b>L'Gusto express food</b><br>mun. Edineț, str. Gagarin 39<br><a href="tel:+37360465059">060 46 50 59</a></span>
-  <div class="credit">Site: <a href="#" rel="nofollow">Nodo</a></div></footer>
+  <div class="credit" data-i="credit">Site creat de <a href="https://nodo.md" target="_blank" rel="noopener">Nodo</a></div></footer>
 
 <div class="addon" id="addon"></div>
 <button class="lastord" id="lastord" style="bottom: calc(14px + env(safe-area-inset-bottom));"></button>
@@ -531,6 +531,7 @@ ro:{h1:'Burgeri, kebab, sushi și bucătărie asiatică',
  i1:`<b>📍 Adresa</b>${R.address.ro}<br>📞 <a href="tel:${tel}">${R.phone}</a> <span style="color:var(--mu)">(precomandă și livrare)</span>`,
  i2:`<b>🕒 Program</b>Zilnic, ${H}`,
  i3:`<b>🛵 Livrare</b>În ${R.city.ro} — gratuit pentru comenzi de la ${D.city.freeFrom} lei, pentru comenzi mai mici — ${D.city.feeBelow == null ? "cu plată (costul îl confirmă operatorul)" : D.city.feeBelow + " lei"}.<br>În alte localități — după tarif; pentru comenzi de la ${D.other.discountFrom} lei livrarea e cu ${D.other.discount} lei mai ieftină.`,
+ credit:'Site creat de <a href="https://nodo.md" target="_blank" rel="noopener">Nodo</a>',
  fbT:'Reclamații și sugestii',fbP:'Ceva n-a mers bine sau aveți o idee? Scrieți-ne — citim fiecare mesaj.',
  fbKinds:{complaint:'😕 Reclamație',wish:'💡 Sugestie',thanks:'❤️ Mulțumire'},fbText:'Mesajul',fbTextP:'Descrieți ce s-a întâmplat sau ce ați dori',
  fbName:'Nume (opțional)',fbPhone:'Telefon (opțional, ca să vă răspundem)',fbNum:'Nr. comenzii (opțional)',fbSend:'Trimite',fbSending:'Se trimite…',
@@ -558,6 +559,7 @@ ru:{h1:'Бургеры, кебабы, суши и азиатская кухня'
  i1:`<b>📍 Адрес</b>${R.address.ru}<br>📞 <a href="tel:${tel}">${R.phone}</a> <span style="color:var(--mu)">(предзаказ и доставка)</span>`,
  i2:`<b>🕒 Часы работы</b>Ежедневно, ${H}`,
  i3:`<b>🛵 Доставка</b>По городу ${R.city.ru} — бесплатно при заказе от ${D.city.freeFrom} лей, на меньшую сумму — ${D.city.feeBelow == null ? "платно (стоимость подтвердит оператор)" : D.city.feeBelow + " лей"}.<br>В другие сёла — по тарифу; при заказе от ${D.other.discountFrom} лей доставка на ${D.other.discount} лей дешевле.`,
+ credit:'Сайт создан <a href="https://nodo.md" target="_blank" rel="noopener">Nodo</a>',
  fbT:'Жалобы и пожелания',fbP:'Что-то пошло не так или есть идея? Напишите нам — мы читаем каждое сообщение.',
  fbKinds:{complaint:'😕 Жалоба',wish:'💡 Пожелание',thanks:'❤️ Благодарность'},fbText:'Сообщение',fbTextP:'Опишите, что случилось или что бы вы хотели',
  fbName:'Имя (необязательно)',fbPhone:'Телефон (необязательно, чтобы мы ответили)',fbNum:'Номер заказа (необязательно)',fbSend:'Отправить',fbSending:'Отправляем…',

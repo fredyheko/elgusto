@@ -65,7 +65,10 @@ async function call(a, { method = "GET", body, q = "" } = {}) {
   const r = await fetch(`${API}?a=${a}${q}`, { method, credentials: "same-origin", cache: "no-store",
     headers: body ? { "Content-Type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined });
   let j = null; try { j = await r.json(); } catch (e) {}
-  if (!r.ok) { const code = (j && j.error) || "net"; if (["phone", "blocked", "limit", "closed"].includes(code)) throw new OrderRefused(code); const e = new Error(code); e.code = code; throw e; }
+  if (!r.ok) { const code = (j && j.error) || "net"; if (["phone", "blocked", "limit", "closed"].includes(code)) throw new OrderRefused(code);
+    // сервер забыл вход оператора — показываем окно входа, а не ошибку
+    if (code === "auth" && a !== "me" && a !== "login") setTimeout(() => authEmit(null), 0);
+    const e = new Error(code); e.code = code; throw e; }
   return j;
 }
 const refreshers = new Set();
@@ -75,7 +78,7 @@ function poll(fn, ms, cb, onErr) {
   const tick = async () => {
     if (stop) return;
     try { const v = await fn(); const k = JSON.stringify(v); if (k !== last) { last = k; cb(v); } }
-    catch (e) { onErr && onErr(e); }
+    catch (e) { last = ""; onErr && onErr(e); }
     if (!stop) t = setTimeout(tick, document.hidden ? ms * 3 : ms);
   };
   tick();

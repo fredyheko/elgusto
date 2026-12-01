@@ -94,6 +94,9 @@ const api = {
   watchOrders: (since, cb, onErr) => poll(() => call("orders", { q: "&since=" + since }), 4000, cb, onErr),
   setStatus: (id, status, extra) => call("status", { method: "POST", body: { ...(extra || {}), id, status } }).then((r) => { refreshAll(); return r; }),
   watchBlocked: (cb) => poll(() => call("blocked"), 15000, cb, () => cb([])),
+  watchFeedback: (cb) => poll(() => call("feedback"), 15000, cb, () => {}),
+  sendFeedback: (f) => call("feedback", { method: "POST", body: f }),
+  setFeedbackDone: (id, done) => call("feedback_done", { method: "POST", body: { id, done } }).then((r) => { refreshAll(); return r; }),
   setBlocked: (phone, on_, name) => call("blocked", { method: "POST", body: { phone, on: on_, name } }).then((r) => { refreshAll(); return r; }),
   phoneStats: (phone) => call("stats", { q: "&phone=" + encodeURIComponent(phone) }),
   watchSettings: (cb) => poll(() => call("settings"), 20000, (v) => cb({ ...DEF, ...(v || {}) }), () => {}),
@@ -265,4 +268,19 @@ export async function logout() {
   if (!LIVE) { LS.set("lg_auth", null); return; }
   const { auth, a } = await loadFirebase();
   await a.signOut(auth);
+}
+
+// ---------- жалобы и пожелания ----------
+export async function sendFeedback(f) {
+  if (API) return api.sendFeedback(f);
+  const all = LS.get("lg_feedback", []); all.unshift({ ...f, id: Math.random().toString(36).slice(2), done: false, at: Date.now() });
+  LS.set("lg_feedback", all.slice(0, 300)); return { ok: true };
+}
+export function watchFeedback(cb) {
+  if (API) return api.watchFeedback(cb);
+  const f = () => cb(LS.get("lg_feedback", [])); f(); return on("lg_feedback", f);
+}
+export async function setFeedbackDone(id, done) {
+  if (API) return api.setFeedbackDone(id, done);
+  const all = LS.get("lg_feedback", []); const x = all.find((y) => y.id === id); if (x) x.done = !!done; LS.set("lg_feedback", all);
 }

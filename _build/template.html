@@ -48,6 +48,8 @@
     <div id="i3"></div>
   </div>
   <div class="note" data-i="alg"></div>
+  <h2 id="feedback" data-i="fbT"></h2>
+  <div class="fb" id="fb"></div>
 </div>
 <footer><div class="soc" id="soc"></div><span id="foot"></span>
   <div class="credit">Site: <a href="#" rel="nofollow">Nodo</a></div></footer>
@@ -86,6 +88,10 @@ ro:{h1:'Burgeri, kebab, sushi și bucătărie asiatică',
  i1:`<b>📍 Adresa</b>${R.address.ro}<br>📞 <a href="tel:${tel}">${R.phone}</a> <span style="color:var(--mu)">(precomandă și livrare)</span>`,
  i2:`<b>🕒 Program</b>Zilnic, ${H}`,
  i3:`<b>🛵 Livrare</b>În ${R.city.ro} — gratuit pentru comenzi de la ${D.city.freeFrom} lei, pentru comenzi mai mici — ${D.city.feeBelow == null ? "cu plată (costul îl confirmă operatorul)" : D.city.feeBelow + " lei"}.<br>În alte localități — după tarif; pentru comenzi de la ${D.other.discountFrom} lei livrarea e cu ${D.other.discount} lei mai ieftină.`,
+ fbT:'Reclamații și sugestii',fbP:'Ceva n-a mers bine sau aveți o idee? Scrieți-ne — citim fiecare mesaj.',
+ fbKinds:{complaint:'😕 Reclamație',wish:'💡 Sugestie',thanks:'❤️ Mulțumire'},fbText:'Mesajul',fbTextP:'Descrieți ce s-a întâmplat sau ce ați dori',
+ fbName:'Nume (opțional)',fbPhone:'Telefon (opțional, ca să vă răspundem)',fbNum:'Nr. comenzii (opțional)',fbSend:'Trimite',fbSending:'Se trimite…',
+ fbOk:'✅ Mulțumim! Mesajul a ajuns la noi.',fbErr:'Nu s-a trimis. Verificați internetul și încercați din nou.',fbShort:'Scrieți mesajul',fbLim:'Ați trimis deja câteva mesaje. Încercați mai târziu.',
  alg:'<b>Verificați alergenii înainte de comandă!</b> Preparatele pot conține: gluten, ouă, lapte (lactoză), pește, crustacee, moluște, soia, susan, muștar, țelină, nuci, arahide, sulfiți. Spuneți operatorului despre alergii. Rulourile și seturile de sushi se servesc cu sos de soia, ghimbir marinat și wasabi.',
  add:'+ Adaugă',added:'✓ Adăugat',na:'Indisponibil',cart:'Coșul',yours:'Comanda ta',subtotal:'Preparate',total:'Total',deliv:'🛵 Livrare',pick:'🏃 Ridicare',
  zone:'Unde livrăm?',locL:'Localitatea',locFee:(n,f)=>`Livrare în ${n}: ${f} lei.`,locDisc:(n,f,b)=>`Livrare în ${n}: <s>${b}</s> <b>${f} lei</b> — reducere ${D.other.discount} lei la livrare pentru comenzi de la ${D.other.discountFrom} lei.`,locMore:(x)=>` Mai adăugați ${x} lei și livrarea va fi cu ${D.other.discount} lei mai ieftină.`,payL:'Cum plătiți?',pays:{cash:'💵 Numerar',mia:'📱 MIA',card:'💳 Card'},payH:{mia:'Plata prin MIA la primirea comenzii.',card:'Plata cu cardul la ridicare, în local.'},zCity:`${R.city.ro} (oraș)`,zOther:'Altă localitate',
@@ -109,6 +115,10 @@ ru:{h1:'Бургеры, кебабы, суши и азиатская кухня'
  i1:`<b>📍 Адрес</b>${R.address.ru}<br>📞 <a href="tel:${tel}">${R.phone}</a> <span style="color:var(--mu)">(предзаказ и доставка)</span>`,
  i2:`<b>🕒 Часы работы</b>Ежедневно, ${H}`,
  i3:`<b>🛵 Доставка</b>По городу ${R.city.ru} — бесплатно при заказе от ${D.city.freeFrom} лей, на меньшую сумму — ${D.city.feeBelow == null ? "платно (стоимость подтвердит оператор)" : D.city.feeBelow + " лей"}.<br>В другие сёла — по тарифу; при заказе от ${D.other.discountFrom} лей доставка на ${D.other.discount} лей дешевле.`,
+ fbT:'Жалобы и пожелания',fbP:'Что-то пошло не так или есть идея? Напишите нам — мы читаем каждое сообщение.',
+ fbKinds:{complaint:'😕 Жалоба',wish:'💡 Пожелание',thanks:'❤️ Благодарность'},fbText:'Сообщение',fbTextP:'Опишите, что случилось или что бы вы хотели',
+ fbName:'Имя (необязательно)',fbPhone:'Телефон (необязательно, чтобы мы ответили)',fbNum:'Номер заказа (необязательно)',fbSend:'Отправить',fbSending:'Отправляем…',
+ fbOk:'✅ Спасибо! Сообщение дошло до нас.',fbErr:'Не отправилось. Проверьте интернет и попробуйте ещё раз.',fbShort:'Напишите сообщение',fbLim:'Вы уже отправили несколько сообщений. Попробуйте позже.',
  alg:'<b>Проверьте аллергены перед заказом!</b> Блюда могут содержать: глютен, яйца, молоко (лактозу), рыбу, ракообразных, моллюсков, сою, кунжут, горчицу, сельдерей, орехи, арахис, сульфиты. Сообщите оператору об аллергии. Роллы и сеты суши подаются с соевым соусом, маринованным имбирём и васаби.',
  add:'+ В корзину',added:'✓ Добавлено',na:'Нет в наличии',cart:'Корзина',yours:'Ваш заказ',subtotal:'Блюда',total:'Итого',deliv:'🛵 Доставка',pick:'🏃 Самовывоз',
  zone:'Куда доставить?',locL:'Населённый пункт',locFee:(n,f)=>`Доставка в ${n}: ${f} лей.`,locDisc:(n,f,b)=>`Доставка в ${n}: <s>${b}</s> <b>${f} лей</b> — скидка ${D.other.discount} лей на доставку при заказе от ${D.other.discountFrom} лей.`,locMore:(x)=>` Добавьте ещё ${x} лей — и доставка будет на ${D.other.discount} лей дешевле.`,payL:'Как оплатите?',pays:{cash:'💵 Наличные',mia:'📱 MIA',card:'💳 Карта'},payH:{mia:'Оплата через MIA при получении заказа.',card:'Оплата картой при получении, в заведении.'},zCity:`${R.city.ru} (город)`,zOther:'Другой населённый пункт',
@@ -384,6 +394,37 @@ window.send = async function () {
     else callMe(code === "limit" ? "errLim" : code === "blocked" ? "errBlk" : "errNet");
   }
 };
+
+/* ---------- жалобы и пожелания ---------- */
+let fbKind = "wish", fbBusy = false;
+function renderFb(msg, ok) {
+  const el = $("fb"); if (!el) return;
+  const k = t("fbKinds");
+  el.innerHTML = `<p class="fbp">${t("fbP")}</p>
+  <div class="seg fbk">${Object.keys(k).map((x) => `<button type="button" class="${fbKind === x ? "on" : ""}" onclick="fbSet('${x}')">${k[x]}</button>`).join("")}</div>
+  <label for="fbx">${t("fbText")}</label><textarea id="fbx" rows="4" maxlength="1000" placeholder="${t("fbTextP")}"></textarea>
+  <div class="fbrow"><div><label for="fbn">${t("fbName")}</label><input id="fbn" maxlength="60" autocomplete="name"></div>
+  <div><label for="fbph">${t("fbPhone")}</label><input id="fbph" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="0xx xxx xxx"></div>
+  <div><label for="fbo">${t("fbNum")}</label><input id="fbo" inputmode="numeric" maxlength="6" placeholder="#"></div></div>
+  <input class="hpf" id="fbhp" tabindex="-1" autocomplete="new-password" aria-hidden="true">
+  ${msg ? `<p class="fbm ${ok ? "ok" : ""}">${msg}</p>` : ""}
+  <button class="cta" id="fbb" type="button" onclick="fbSend()">${t("fbSend")}</button>`;
+}
+window.fbSet = (k) => { fbKind = k; document.querySelectorAll(".fbk button").forEach((b, i) => b.classList.toggle("on", Object.keys(t("fbKinds"))[i] === k)); };
+window.fbSend = async () => {
+  if (fbBusy) return;
+  const text = $("fbx").value.trim();
+  const msg = (m, ok) => { const keep = { x: $("fbx").value, n: $("fbn").value, p: $("fbph").value, o: $("fbo").value }; renderFb(m, ok);
+    if (!ok) { $("fbx").value = keep.x; $("fbn").value = keep.n; $("fbph").value = keep.p; $("fbo").value = keep.o; } };
+  if (text.length < 3) { msg(t("fbShort")); $("fbx").focus(); return; }
+  fbBusy = true; $("fbb").disabled = true; $("fbb").textContent = t("fbSending");
+  try {
+    await S.sendFeedback({ kind: fbKind, text, name: $("fbn").value.trim(), phone: $("fbph").value.trim(), num: $("fbo").value.trim(), hp: $("fbhp").value, lang: L });
+    fbKind = "wish"; msg(t("fbOk"), true);
+  } catch (e) { msg(t(e && e.code === "limit" ? "fbLim" : "fbErr")); }
+  fbBusy = false;
+};
+renderFb();
 
 /* ---------- статус заказа ---------- */
 let trackId = null, trackOff = null, lastId = null, lastOrder = null;

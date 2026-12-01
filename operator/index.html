@@ -152,14 +152,14 @@ main{padding:12px 14px;max-width:1200px;margin:auto;display:grid;grid-template-c
 
 <script src="../js/config.js?v=51d40600"></script>
 <script type="module">
-import * as S from "../js/store.js?v=5a668d6c";
+import * as S from "../js/store.js?v=20a79a02";
 
 const T = {
  ru:{opTitle:"Приложение оператора",enter:"Войти",email:"Логин",pass:"Пароль",badLogin:"Неверный логин или пароль",
   testMode:"Тестовый режим: Firebase не подключён, заказы видны только в этом браузере. Войти можно с любыми данными.",
   open:"Принимаем заказы",closed:"Приём закрыт",soundOff:"Звук выключен — нажмите, чтобы слышать новые заказы",soundOn:"Включить звук",
   ordersToday:"заказов сегодня",revToday:"лей сегодня",avgCheck:"средний чек",
-  t_new:"Новые",t_work:"В работе",t_done:"Готовые",t_stop:"Стоп-лист",t_rec:"⭐ Рекомендуем",t_price:"💰 Цены",prHint:"Измените цену и нажмите Enter или нажмите в другое место — на сайте цена обновится сразу. Изменённые цены выделены жёлтым, ↺ возвращает цену из меню.",prSearch:"Поиск блюда…",prWas:"в меню:",prSaved:"Цена сохранена — на сайте обновится сразу",prBad:"Введите цену от 1 до 10000",prResetAll:"Вернуть все цены из меню",prResetQ:"Вернуть все цены из меню?",prResetP:"Все изменённые цены вернутся к ценам из меню.",prChanged:"Изменено цен:",lkTitle:"🔒 Цены защищены паролем",lkHint:"Введите пароль для цен. Доступ откроется на 15 минут или пока вы не уйдёте с этой вкладки.",lkPh:"Пароль для цен",lkBtn:"Открыть",lkBad:"Неверный пароль",lkWait:"Слишком много попыток — подождите 15 минут",lkUnset:"Пароль для цен ещё не задан. Добавьте его в файл api/config.php на хостинге (см. инструкцию), потом обновите страницу.",lkLock:"🔒 Закрыть",lkLeft:"Открыто ещё",lkMin:"мин",lkExp:"Доступ к ценам закрыт — введите пароль снова",prOk:"Вернуть",recHint:"Эти блюда показываются на сайте в блоке «Рекомендуем», в этом порядке. Лучше 4–8 блюд. Нажмите ☆ у блюда, чтобы добавить или убрать.",recNow:"Сейчас на сайте",recAll:"Все блюда",recEmpty:"Блок «Рекомендуем» скрыт — выберите блюда ниже.",recReset:"Вернуть как было",recUp:"Выше",recDown:"Ниже",recDel:"Убрать",recSaved:"Сохранено — на сайте обновится сразу",
+  t_new:"Новые",t_work:"В работе",t_done:"Готовые",t_stop:"Стоп-лист",t_rec:"⭐ Рекомендуем",t_price:"💰 Цены",t_fb:"💬 Отзывы",fbK:{complaint:"😕 Жалоба",wish:"💡 Пожелание",thanks:"❤️ Благодарность"},fbOrder:"заказ",fbDone:"✓ Обработано",fbUndo:"Вернуть",fbEmpty:"Жалоб и пожеланий пока нет. Форма — внизу сайта.",fbOpen:"Новые",fbClosed:"Обработанные",fbNew:"💬 Новое сообщение от клиента",prHint:"Измените цену и нажмите Enter или нажмите в другое место — на сайте цена обновится сразу. Изменённые цены выделены жёлтым, ↺ возвращает цену из меню.",prSearch:"Поиск блюда…",prWas:"в меню:",prSaved:"Цена сохранена — на сайте обновится сразу",prBad:"Введите цену от 1 до 10000",prResetAll:"Вернуть все цены из меню",prResetQ:"Вернуть все цены из меню?",prResetP:"Все изменённые цены вернутся к ценам из меню.",prChanged:"Изменено цен:",lkTitle:"🔒 Цены защищены паролем",lkHint:"Введите пароль для цен. Доступ откроется на 15 минут или пока вы не уйдёте с этой вкладки.",lkPh:"Пароль для цен",lkBtn:"Открыть",lkBad:"Неверный пароль",lkWait:"Слишком много попыток — подождите 15 минут",lkUnset:"Пароль для цен ещё не задан. Добавьте его в файл api/config.php на хостинге (см. инструкцию), потом обновите страницу.",lkLock:"🔒 Закрыть",lkLeft:"Открыто ещё",lkMin:"мин",lkExp:"Доступ к ценам закрыт — введите пароль снова",prOk:"Вернуть",recHint:"Эти блюда показываются на сайте в блоке «Рекомендуем», в этом порядке. Лучше 4–8 блюд. Нажмите ☆ у блюда, чтобы добавить или убрать.",recNow:"Сейчас на сайте",recAll:"Все блюда",recEmpty:"Блок «Рекомендуем» скрыт — выберите блюда ниже.",recReset:"Вернуть как было",recUp:"Выше",recDown:"Ниже",recDel:"Убрать",recSaved:"Сохранено — на сайте обновится сразу",
   s_new:"Новый",s_accepted:"Принят",s_cooking:"Готовится",s_ready:"Приготовлен",s_delivery:"В пути",s_done:"Выполнен",s_cancelled:"Отменён",
   delivery:"🛵 Доставка",pickup:"🏃 Самовывоз",min:"мин назад",now:"только что",
   a_accept:"✓ Принять",a_cook:"🍳 Готовится",a_cooked:"🍽 Приготовлен",rdQ:"Через сколько заказ #{n} будет готов?",rdP:"Время уйдёт курьерам в Telegram, чтобы курьер подъехал вовремя.",rdMin:"мин",rdAt:"Будет готов к",rdGo:"🍳 Готовится · отправить",rdBack:"Отмена",rdCard:"⏱ Готов к",a_deliv:"🛵 Отправить",a_ready:"✓ Выдан",a_done:"✓ Доставлен",a_cancel:"Отменить",
@@ -172,7 +172,7 @@ const T = {
   testMode:"Mod de test: Firebase nu e conectat, comenzile se văd doar în acest browser. Puteți intra cu orice date.",
   open:"Primim comenzi",closed:"Comenzi oprite",soundOff:"Sunetul e oprit — apăsați ca să auziți comenzile noi",soundOn:"Pornește sunetul",
   ordersToday:"comenzi azi",revToday:"lei azi",avgCheck:"bon mediu",
-  t_new:"Noi",t_work:"În lucru",t_done:"Finalizate",t_stop:"Stop-listă",t_rec:"⭐ Recomandăm",t_price:"💰 Prețuri",prHint:"Schimbați prețul și apăsați Enter sau atingeți în altă parte — pe site prețul se actualizează imediat. Prețurile schimbate sunt evidențiate cu galben, ↺ revine la prețul din meniu.",prSearch:"Căutare preparat…",prWas:"în meniu:",prSaved:"Preț salvat — pe site se actualizează imediat",prBad:"Introduceți un preț între 1 și 10000",prResetAll:"Revino la prețurile din meniu",prResetQ:"Reveniți la toate prețurile din meniu?",prResetP:"Toate prețurile schimbate vor reveni la cele din meniu.",prChanged:"Prețuri schimbate:",lkTitle:"🔒 Prețurile sunt protejate cu parolă",lkHint:"Introduceți parola pentru prețuri. Accesul se deschide pentru 15 minute sau până ieșiți din această filă.",lkPh:"Parola pentru prețuri",lkBtn:"Deschide",lkBad:"Parolă greșită",lkWait:"Prea multe încercări — așteptați 15 minute",lkUnset:"Parola pentru prețuri nu este setată încă. Adăugați-o în fișierul api/config.php pe hosting, apoi reîncărcați pagina.",lkLock:"🔒 Închide",lkLeft:"Deschis încă",lkMin:"min",lkExp:"Accesul la prețuri s-a închis — introduceți parola din nou",prOk:"Revino",recHint:"Aceste preparate apar pe site în blocul «Recomandăm», în această ordine. Ideal 4–8 preparate. Apăsați ☆ ca să adăugați sau să scoateți.",recNow:"Acum pe site",recAll:"Toate preparatele",recEmpty:"Blocul «Recomandăm» e ascuns — alegeți preparate mai jos.",recReset:"Revino la implicit",recUp:"Mai sus",recDown:"Mai jos",recDel:"Scoate",recSaved:"Salvat — pe site se actualizează imediat",
+  t_new:"Noi",t_work:"În lucru",t_done:"Finalizate",t_stop:"Stop-listă",t_rec:"⭐ Recomandăm",t_price:"💰 Prețuri",t_fb:"💬 Mesaje",fbK:{complaint:"😕 Reclamație",wish:"💡 Sugestie",thanks:"❤️ Mulțumire"},fbOrder:"comanda",fbDone:"✓ Rezolvat",fbUndo:"Readu",fbEmpty:"Nu sunt reclamații sau sugestii. Formularul e jos pe site.",fbOpen:"Noi",fbClosed:"Rezolvate",fbNew:"💬 Mesaj nou de la client",prHint:"Schimbați prețul și apăsați Enter sau atingeți în altă parte — pe site prețul se actualizează imediat. Prețurile schimbate sunt evidențiate cu galben, ↺ revine la prețul din meniu.",prSearch:"Căutare preparat…",prWas:"în meniu:",prSaved:"Preț salvat — pe site se actualizează imediat",prBad:"Introduceți un preț între 1 și 10000",prResetAll:"Revino la prețurile din meniu",prResetQ:"Reveniți la toate prețurile din meniu?",prResetP:"Toate prețurile schimbate vor reveni la cele din meniu.",prChanged:"Prețuri schimbate:",lkTitle:"🔒 Prețurile sunt protejate cu parolă",lkHint:"Introduceți parola pentru prețuri. Accesul se deschide pentru 15 minute sau până ieșiți din această filă.",lkPh:"Parola pentru prețuri",lkBtn:"Deschide",lkBad:"Parolă greșită",lkWait:"Prea multe încercări — așteptați 15 minute",lkUnset:"Parola pentru prețuri nu este setată încă. Adăugați-o în fișierul api/config.php pe hosting, apoi reîncărcați pagina.",lkLock:"🔒 Închide",lkLeft:"Deschis încă",lkMin:"min",lkExp:"Accesul la prețuri s-a închis — introduceți parola din nou",prOk:"Revino",recHint:"Aceste preparate apar pe site în blocul «Recomandăm», în această ordine. Ideal 4–8 preparate. Apăsați ☆ ca să adăugați sau să scoateți.",recNow:"Acum pe site",recAll:"Toate preparatele",recEmpty:"Blocul «Recomandăm» e ascuns — alegeți preparate mai jos.",recReset:"Revino la implicit",recUp:"Mai sus",recDown:"Mai jos",recDel:"Scoate",recSaved:"Salvat — pe site se actualizează imediat",
   s_new:"Nouă",s_accepted:"Acceptată",s_cooking:"Se gătește",s_ready:"Pregătită",s_delivery:"În livrare",s_done:"Finalizată",s_cancelled:"Anulată",
   delivery:"🛵 Livrare",pickup:"🏃 Ridicare",min:"min în urmă",now:"chiar acum",
   a_accept:"✓ Acceptă",a_cook:"🍳 Se gătește",a_cooked:"🍽 Pregătită",rdQ:"În cât timp va fi gata comanda #{n}?",rdP:"Ora ajunge la curieri în Telegram, ca să vină la timp.",rdMin:"min",rdAt:"Gata la",rdGo:"🍳 Se gătește · trimite",rdBack:"Anulează",rdCard:"⏱ Gata la",a_deliv:"🛵 Trimite",a_ready:"✓ Ridicată",a_done:"✓ Livrată",a_cancel:"Anulează",
@@ -255,6 +255,11 @@ S.onAuth((u) => {
   }, (e) => { $("errWarn").textContent = t("errPerm"); $("errWarn").classList.remove("hide"); }));
   unsub.push(S.watchSettings((s) => { settings = s; renderAll(); }));
   unsub.push(S.watchBlocked((b) => { blocked = b; renderAll(); }));
+  unsub.push(S.watchFeedback((list) => {
+    list = Array.isArray(list) ? list : [];
+    if (fbSeen && list.some((f) => !fbSeen.has(f.id) && !f.done)) { toast(t("fbNew")); beep(); }
+    fbSeen = new Set(list.map((f) => f.id)); feedback = list; renderAll();
+  }));
   $("soundWarn").classList.toggle("hide", soundOk);
 });
 
@@ -270,11 +275,12 @@ function renderAll() {
   const sum = tod.reduce((s, o) => s + (o.total || 0), 0);
   $("stN").textContent = tod.length; $("stS").textContent = sum; $("stA").textContent = tod.length ? Math.round(sum / tod.length) : 0;
   const c = (g) => orders.filter((o) => GROUP[g].includes(o.status)).length;
-  $("tabs").innerHTML = ["new", "work", "done", "stop", "rec", "price"].map((k) =>
-    `<button class="tab${tab === k ? " on" : ""}" data-tab="${k}">${t("t_" + k)}${k !== "stop" && k !== "rec" && k !== "price" ? `<span class="cnt">${k === "done" ? orders.filter((o) => o.status === "done" && o.createdAt >= today.getTime()).length : c(k)}</span>` : ""}</button>`).join("");
+  $("tabs").innerHTML = ["new", "work", "done", "stop", "rec", "price", "fb"].map((k) =>
+    `<button class="tab${tab === k ? " on" : ""}" data-tab="${k}">${t("t_" + k)}${k === "fb" ? (fbOpenN() ? `<span class="cnt" style="background:#d2421b;color:#fff">${fbOpenN()}</span>` : "") : k !== "stop" && k !== "rec" && k !== "price" ? `<span class="cnt">${k === "done" ? orders.filter((o) => o.status === "done" && o.createdAt >= today.getTime()).length : c(k)}</span>` : ""}</button>`).join("");
   if (tab === "stop") return renderStop();
   if (tab === "rec") return renderRec();
   if (tab === "price") return renderPrice();
+  if (tab === "fb") return renderFb();
   const list = orders.filter((o) => GROUP[tab].includes(o.status));
   if (tab !== "new") list.sort((a, b) => (tab === "work" ? a.createdAt - b.createdAt : b.updatedAt - a.updatedAt));
   else list.sort((a, b) => a.createdAt - b.createdAt);
@@ -283,6 +289,21 @@ function renderAll() {
 function ago(ms) { const m = Math.floor((Date.now() - ms) / 60000); return m < 1 ? t("now") : `${m} ${t("min")}`; }
 function hm(ms) { return new Date(ms).toLocaleTimeString("ro-MD", { hour: "2-digit", minute: "2-digit" }); }
 let blocked = [];
+/* ---------- жалобы и пожелания ---------- */
+let feedback = [], fbSeen = null;
+const fbOpenN = () => feedback.filter((f) => !f.done).length;
+function renderFb() {
+  const row = (f) => `<div class="o" style="margin-bottom:12px;${f.done ? "opacity:.6" : ""}">
+    <div class="oh"><b class="badge" style="background:${f.kind === "complaint" ? "#d2421b" : f.kind === "thanks" ? "#2f9e4f" : "#2f5fd0"};color:#fff">${(t("fbK") || {})[f.kind] || f.kind}</b>
+    <span class="time" style="margin-left:auto"><b>${new Date(f.at).toLocaleString(L === "ro" ? "ro-RO" : "ru-RU", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</b></span></div>
+    <div style="white-space:pre-wrap;line-height:1.5;margin:10px 0;font-size:16px">${esc(f.text)}</div>
+    <div class="ln" style="color:var(--mu);font-size:14px">${f.name ? "👤 " + esc(f.name) + " · " : ""}${f.phone ? `📞 <a href="tel:${esc(f.phone)}" style="color:var(--or)">${esc(f.phone)}</a> · ` : ""}${f.num ? `🧾 ${t("fbOrder")} #${esc(f.num)} · ` : ""}${(f.lang || "ro").toUpperCase()}</div>
+    <div class="act" style="margin-top:10px"><button class="btn ${f.done ? "x" : "g"}" data-fb="${f.id}" data-fbdone="${f.done ? 0 : 1}">${f.done ? t("fbUndo") : t("fbDone")}</button></div></div>`;
+  const open = feedback.filter((f) => !f.done), closed = feedback.filter((f) => f.done);
+  $("list").innerHTML = feedback.length ? `${open.length ? `<h3 style="margin:4px 0 10px">${t("fbOpen")} · ${open.length}</h3>` + open.map(row).join("") : ""}
+    ${closed.length ? `<h3 style="margin:18px 0 10px;color:var(--mu)">${t("fbClosed")} · ${closed.length}</h3>` + closed.slice(0, 50).map(row).join("") : ""}`
+    : `<div class="empty">${t("fbEmpty")}</div>`;
+}
 const pstats = {}; // телефон → {total, cancelled} (история клиента)
 const isBlocked = (ph) => blocked.some((b) => b.phone === ph);
 function clientTag(o) {
@@ -443,6 +464,8 @@ function readyPicker(o) {
 document.addEventListener("click", async (e) => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.lock) { admLeave(); renderAll(); return; }
+  if (b.dataset.fb) { b.disabled = true; const f = feedback.find((x) => x.id === b.dataset.fb); const v = b.dataset.fbdone === "1";
+    if (f) f.done = v; renderAll(); try { await S.setFeedbackDone(b.dataset.fb, v); } catch (err) { toast("Error: " + err.message); } return; }
   if (b.dataset.tab) { if (tab === "price" && b.dataset.tab !== "price") admLeave(); tab = b.dataset.tab; renderAll(); scrollTo(0, 0); return; }
   if (b.dataset.s === "cooking" && !b.dataset.rd) { const o = orders.find((x) => x.id === b.dataset.id); if (o && o.mode === "delivery") { readyPicker(o); return; } }
   if (b.dataset.s) { b.disabled = true; try { const r = await S.setStatus(b.dataset.id, b.dataset.s); if (r && r.telegram === true) toast(t("tgSent")); else if (r && r.telegram === false) toast(t("tgFail")); } catch (err) { toast("Error: " + err.message); b.disabled = false; } return; }

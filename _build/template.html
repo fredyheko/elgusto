@@ -74,7 +74,15 @@ window.CATS = CATS;
 const BY = Object.fromEntries(MENU.map((m) => [m.id, m]));
 const BASE_PRICE = Object.fromEntries(MENU.map((m) => [m.id, m.price]));
 // цены, изменённые оператором, поверх цен из config.js
-function applyPrices(pr) { pr = pr && typeof pr === "object" ? pr : {}; MENU.forEach((m) => { const v = +pr[m.id]; m.price = v > 0 ? v : BASE_PRICE[m.id]; }); }
+// цены и скидки, изменённые оператором, поверх цен из config.js
+function applyPrices(pr, dc) {
+  pr = pr && typeof pr === "object" ? pr : {}; dc = dc && typeof dc === "object" ? dc : {};
+  MENU.forEach((m) => { const v = +pr[m.id], d = Math.round(+dc[m.id] || 0);
+    m.full = v > 0 ? v : BASE_PRICE[m.id]; m.disc = d >= 1 && d <= 90 ? d : 0;
+    m.price = m.disc ? Math.round(m.full * (100 - m.disc) / 100) : m.full; });
+}
+const prHtml = (m) => `<span class="pr${m.disc ? " sale" : ""}">${m.disc ? `<s>${m.full}</s> ` : ""}${m.price} <small>${t("cur")}</small></span>`;
+const discTag = (m) => (m.disc ? `<span class="dsc">−${m.disc}%</span>` : "");
 const tel = "+373" + R.phone.replace(/\D/g, "").replace(/^0/, "");
 const H = R.hours[0] ? `${R.hours[0][0]}–${R.hours[0][1]}` : "";
 
@@ -184,9 +192,9 @@ function cardHtml(m, hit) {
   if (m.grp) return grpCard(m);
   const ok = avail(m.id), ing = L === "ru" ? m.ru : m.ro;
   return `<div class="card${ok ? "" : " na"}">${ok ? "" : `<span class="na-tag">${t("na")}</span>`}
-  <div class="pic">${m.img ? `<img src="${BASE}${m.img}" alt="${esc(m.name)}" width="480" height="360" loading="lazy" decoding="async">` : `<span class="pe">${m.icon || (ALLCATS.find((c) => c.id === m.cat) || {}).icon || "🍽️"}</span>`}</div>
+  <div class="pic">${discTag(m)}${m.img ? `<img src="${BASE}${m.img}" alt="${esc(m.name)}" width="480" height="360" loading="lazy" decoding="async">` : `<span class="pe">${m.icon || (ALLCATS.find((c) => c.id === m.cat) || {}).icon || "🍽️"}</span>`}</div>
   <div class="body"><h3>${esc(dname(m))}</h3><div class="ing">${esc(ing)}</div>
-  <div class="row"><span class="gr">${m.g ? gShow(m.g) + " " + unitOf(m) : ""}</span><span class="pr">${m.price} <small>${t("cur")}</small></span><button class="qbtn" aria-label="${t("add")}" onclick="add('${m.id}',this)">+</button></div>
+  <div class="row"><span class="gr">${m.g ? gShow(m.g) + " " + unitOf(m) : ""}</span>${prHtml(m)}<button class="qbtn" aria-label="${t("add")}" onclick="add('${m.id}',this)">+</button></div>
   <button class="add" onclick="add('${m.id}',this)">${t("add")}</button></div></div>`;
 }
 function grpCard(m0) {
@@ -194,10 +202,10 @@ function grpCard(m0) {
   let m = BY[SEL[m0.grp]] || m0; if (!avail(m.id) && av.length) m = av[0];
   const ok = av.length > 0, ing = L === "ru" ? m.ru : m.ro, gn = m.gname[L] || m.gname.ro;
   return `<div class="card${ok ? "" : " na"}" data-grp="${m.grp}">${ok ? "" : `<span class="na-tag">${t("na")}</span>`}
-  <div class="pic">${m.img ? `<img src="${BASE}${m.img}" alt="${esc(gn)}" width="480" height="360" loading="lazy" decoding="async">` : ""}</div>
+  <div class="pic">${discTag(m)}${m.img ? `<img src="${BASE}${m.img}" alt="${esc(gn)}" width="480" height="360" loading="lazy" decoding="async">` : ""}</div>
   <div class="body"><h3>${esc(gn)}</h3><div class="ing">${esc(ing)}</div>
   <div class="vars" role="group" aria-label="${esc(gn)}">${all.map((x) => `<button class="var${x.id === m.id ? " on" : ""}" ${avail(x.id) ? "" : "disabled"} aria-pressed="${x.id === m.id}" onclick="setVar('${m.grp}','${x.id}')">${esc(x.v[L] || x.v.ro)}</button>`).join("")}</div>
-  <div class="row"><span class="gr">${m.g ? gShow(m.g) + " " + unitOf(m) : ""}</span><span class="pr">${m.price} <small>${t("cur")}</small></span><button class="qbtn" aria-label="${t("add")}" onclick="add('${m.id}',this)">+</button></div>
+  <div class="row"><span class="gr">${m.g ? gShow(m.g) + " " + unitOf(m) : ""}</span>${prHtml(m)}<button class="qbtn" aria-label="${t("add")}" onclick="add('${m.id}',this)">+</button></div>
   <button class="add" onclick="add('${m.id}',this)">${t("add")}</button></div></div>`;
 }
 window.setVar = function (g, id) {
@@ -481,7 +489,7 @@ $("lastord").onclick = () => openTrack(lastId);
 const soc = [["instagram", "Instagram"], ["facebook", "Facebook"], ["tiktok", "TikTok"]].filter(([k]) => R[k]);
 const SICO = { facebook: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg>' };
 $("soc").innerHTML = soc.map(([k, n]) => `<a href="${esc(R[k])}" target="_blank" rel="noopener" aria-label="${n}">${SICO[k] || ""}<span>${n}</span></a>`).join("");
-S.watchSettings((s) => { settings = s; applyPrices(s.prices); render(); extras(); filter(); updClosed(); if ($("ov").classList.contains("show") && !trackId && count()) openCart(); });
+S.watchSettings((s) => { settings = s; applyPrices(s.prices, s.discounts); render(); extras(); filter(); updClosed(); if ($("ov").classList.contains("show") && !trackId && count()) openCart(); });
 setInterval(updClosed, 60000);
 setLang(L); fixSticky();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register(BASE + "sw.js").catch(() => {});

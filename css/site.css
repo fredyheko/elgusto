@@ -313,3 +313,7 @@ body[data-v="1"] .collage img{filter:drop-shadow(0 0 28px rgba(255,255,255,.10))
 /* скидки */
 .pr.sale{color:#d2421b}.pr s{font:600 14px var(--text);color:var(--ink2);opacity:.75;margin-right:2px}
 .dsc{position:absolute;top:10px;right:10px;z-index:2;background:#d2421b;color:#fff;font:800 14px var(--disp);padding:5px 9px;border-radius:10px;transform:rotate(-4deg);box-shadow:0 3px 0 rgba(16,20,46,.25)}
+/* уведомление «заказ готов» */
+#lgtoast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));z-index:9999;transform:translate(-50%,-160%);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);background:#1E1D1C;color:#FFF8E6;border:3px solid var(--yel,#FFC72C);border-radius:16px;padding:14px 18px;font:700 17px var(--text);max-width:min(92vw,460px);box-shadow:0 10px 30px rgba(0,0,0,.35);cursor:pointer;text-align:center}
+#lgtoast.show{transform:translate(-50%,0)}
+.ntfb{display:block;margin:12px auto 4px;background:#fff;border:2px solid var(--ink);color:var(--ink);border-radius:14px;padding:12px 18px;font:700 16px var(--text);cursor:pointer}

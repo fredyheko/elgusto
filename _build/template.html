@@ -114,6 +114,8 @@ ro:{h1:'Burgeri, kebab, sushi și bucătărie asiatică',
  thanks:'Mulțumim',got:(n)=>`Comanda #${n} a fost trimisă.`,callSoon:'Operatorul vă sună în câteva minute pentru confirmare.',
  st:{new:'Comandă trimisă',accepted:'Acceptată',cooking:'Se pregătește',ready:'Pregătită',delivery:'În drum spre dvs.',pickupReady:'Gata — vă așteptăm',done:'Livrată. Poftă bună!',doneP:'Ridicată. Poftă bună!'},
  cancelled:`Comanda a fost anulată. Pentru detalii sunați: `,close:'Închide',newOrder:'Comandă nouă',lastO:(n,s)=>`🧾 Comanda #${n}: ${s} ›`,
+ ntfBtn:'🔔 Anunțați-mă când e gata',ntfOn:'🔔 Vă anunțăm cu sunet când comanda e gata. Lăsați pagina deschisă.',
+ ntfReadyP:(n)=>`Comanda #${n} e gata — vă așteptăm!`,ntfReadyD:(n)=>`Comanda #${n} e gata și pleacă spre dvs.`,ntfWay:(n)=>`Comanda #${n} e în drum spre dvs. 🛵`,
  cats:{},questions:'Întrebări? Sunați: ',adT:(n)=>`Adaugi un sos la ${n}?`,adTK:(n)=>`Ce adaugi la ${n}?`,adSauces:'Sosuri',adExtras:'Adaosuri în kebab',adDone:'Gata',adNo:'Fără sos',adCart:'Sosuri la comandă',adIn:'în coș'},
 ru:{h1:'Бургеры, кебабы, суши и азиатская кухня',
  lead:`Горячие бургеры, кебабы, крылышки и салаты, а ещё азиатская кухня: суши, вок, супы и поке. И фреши, лимонад и напитки. Закажите с телефона за две минуты. Готовим сразу, на ${R.address.ru.replace(/^мун\. [^,]+, /,'')}, и доставляем по Единцам и в соседние населённые пункты.`,
@@ -142,6 +144,8 @@ ru:{h1:'Бургеры, кебабы, суши и азиатская кухня'
  thanks:'Спасибо',got:(n)=>`Заказ #${n} отправлен.`,callSoon:'Оператор перезвонит в течение нескольких минут для подтверждения.',
  st:{new:'Заказ отправлен',accepted:'Принят',cooking:'Готовится',ready:'Приготовлен',delivery:'Едет к вам',pickupReady:'Готов — ждём вас',done:'Доставлен. Приятного аппетита!',doneP:'Выдан. Приятного аппетита!'},
  cancelled:`Заказ отменён. Подробности по телефону: `,close:'Закрыть',newOrder:'Новый заказ',lastO:(n,s)=>`🧾 Заказ #${n}: ${s} ›`,
+ ntfBtn:'🔔 Сообщить, когда будет готов',ntfOn:'🔔 Сообщим со звуком, когда заказ будет готов. Не закрывайте страницу.',
+ ntfReadyP:(n)=>`Заказ #${n} готов — ждём вас!`,ntfReadyD:(n)=>`Заказ #${n} готов и скоро поедет к вам.`,ntfWay:(n)=>`Заказ #${n} едет к вам 🛵`,
  cats:{},questions:'Вопросы? Звоните: ',adT:(n)=>`Добавить соус к «${n}»?`,adTK:(n)=>`Что добавить к «${n}»?`,adSauces:'Соусы',adExtras:'Добавки в кебаб',adDone:'Готово',adNo:'Без соуса',adCart:'Соусы к заказу',adIn:'в корзине'}};
 ALLCATS.forEach((c) => { T.ro.cats[c.id] = c.ro; T.ru.cats[c.id] = c.ru; });
 
@@ -456,6 +460,7 @@ window.openTrack = function (id, num) {
     $("sheet").innerHTML = `<div class="ok"><div class="em">${o.status === "cancelled" ? "⚠️" : "✅"}</div><h3>${t("thanks")}, ${esc(o.name)}!</h3><p>${t("got")(o.num)}</p>
     ${o.status === "cancelled" ? `<div class="cancelled">${t("cancelled")}<a href="tel:${tel}" style="color:inherit;font-weight:800">${R.phone}</a></div>` : steps(o)}
     ${o.status === "new" ? `<p class="mini">${t("callSoon")}</p>` : ""}
+    ${o.status === "cancelled" ? "" : ntfBlock(o)}
     <div class="mini" style="text-align:left">${(o.items || []).map((i) => `${i.q} × ${esc(i.n)}`).join("<br>")}<br><b style="color:var(--ink)">${t("total")}: ${o.total} ${t("cur")}${o.zone === "other" && !o.deliveryFee && !o.loc ? " + " + t("plusFee") : ""}${o.zone === "city" && o.subtotal < D.city.freeFrom && D.city.feeBelow == null ? " + " + t("feeLbl").toLowerCase() : ""}</b></div>
     <div class="mini">${t("questions")}<a href="tel:${tel}">${R.phone}</a></div>
     <button class="big" onclick="closeAll()">${t("close")}</button></div>`;
@@ -463,7 +468,53 @@ window.openTrack = function (id, num) {
   trackOff = S.watchOrder(id, draw);
   $("ov").classList.add("show"); document.body.classList.add("lock");
 };
+/* ---------- уведомление клиенту: заказ готов / едет ---------- */
+let actx = null;
+function audioUnlock() { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === "suspended") actx.resume(); } catch (e) {} }
+document.addEventListener("pointerdown", audioUnlock, { passive: true });
+function chime() {
+  try {
+    audioUnlock(); if (!actx) return;
+    [[784, 0], [988, .18], [1319, .36], [988, .9], [1319, 1.08]].forEach(([f, d]) => {
+      const o = actx.createOscillator(), g = actx.createGain(), t0 = actx.currentTime + d;
+      o.type = "sine"; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.35, t0 + .02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + .45);
+      o.connect(g).connect(actx.destination); o.start(t0); o.stop(t0 + .5);
+    });
+  } catch (e) {}
+}
+function toast(msg, ms) {
+  let el = $("lgtoast"); if (!el) { el = document.createElement("div"); el.id = "lgtoast"; el.setAttribute("role", "status"); document.body.appendChild(el); }
+  el.textContent = msg; el.classList.add("show"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), ms || 4000);
+  el.onclick = () => { el.classList.remove("show"); if (lastId) openTrack(lastId); };
+}
+const NTF_KEY = "lg-ntf";
+function notifyStatus(o) {
+  if (!o || !o.id) return;
+  let seen = {}; try { seen = JSON.parse(localStorage.getItem(NTF_KEY) || "{}"); } catch (e) {}
+  const prev = seen[o.id]; seen[o.id] = o.status;
+  try { localStorage.setItem(NTF_KEY, JSON.stringify(Object.fromEntries(Object.entries(seen).slice(-10)))); } catch (e) {}
+  if (!prev || prev === o.status) return; // при первой загрузке не звеним
+  const pick = o.mode === "pickup";
+  const msg = o.status === "ready" ? (pick ? t("ntfReadyP") : t("ntfReadyD"))(o.num) : o.status === "delivery" ? t("ntfWay")(o.num) : "";
+  if (!msg) return;
+  chime(); if (navigator.vibrate) try { navigator.vibrate([300, 150, 300, 150, 500]); } catch (e) {}
+  toast(msg, 6000);
+  if (document.hidden) { const t0 = document.title; let k = 0; const iv = setInterval(() => { document.title = k++ % 2 ? t0 : "🔔 " + msg; if (!document.hidden || k > 40) { clearInterval(iv); document.title = t0; } }, 1000); }
+  if ("Notification" in window && Notification.permission === "granted") {
+    const opt = { body: "L'Gusto · " + R.phone, icon: BASE + "icons/icon-192.png", badge: BASE + "icons/icon-192.png", tag: "lg-" + o.id, renotify: true, vibrate: [300, 150, 300] };
+    navigator.serviceWorker && navigator.serviceWorker.ready ? navigator.serviceWorker.ready.then((r) => r.showNotification(msg, opt)).catch(() => { try { new Notification(msg, opt); } catch (e) {} }) : (() => { try { new Notification(msg, opt); } catch (e) {} })();
+  }
+}
+window.askNtf = () => {
+  audioUnlock();
+  if (!("Notification" in window)) { const b = $("ntfb"); if (b) b.outerHTML = `<p class="mini">${t("ntfOn")}</p>`; return; }
+  Notification.requestPermission().then(() => { const b = $("ntfb"); if (b) b.outerHTML = `<p class="mini">${t("ntfOn")}</p>`; }).catch(() => {});
+};
+const ntfBlock = (o) => (["done", "cancelled", "ready", "delivery"].includes(o.status) ? "" :
+  ("Notification" in window && Notification.permission === "default") ? `<button class="ntfb" id="ntfb" onclick="askNtf()">${t("ntfBtn")}</button>` : `<p class="mini">${t("ntfOn")}</p>`);
+
 function updLast() {
+  notifyStatus(lastOrder);
   const b = $("lastord"), o = lastOrder;
   const show = o && !["done", "cancelled"].includes(o.status) && !$("ov").classList.contains("show");
   b.classList.toggle("show", !!show);

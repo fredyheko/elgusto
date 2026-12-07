@@ -231,7 +231,7 @@ export async function phoneStats(phone) {
 }
 
 // ---------- настройки (приём заказов, стоп-лист) ----------
-const DEF = { open: true, stop: [], rec: null, prices: null, discounts: null }; // prices: {id: цена} — цены, изменённые оператором // rec: null = список по умолчанию из config.js
+const DEF = { open: true, stop: [], rec: null, prices: null, discounts: null, grams: null, tv: null }; // prices: {id: цена} — цены, изменённые оператором // rec: null = список по умолчанию из config.js
 export function watchSettings(cb) {
   if (API) return api.watchSettings(cb);
   if (!LIVE) { const f = () => cb({ ...DEF, ...LS.get("lg_settings", {}) }); f(); return on("lg_settings", f); }

@@ -97,7 +97,7 @@ main{padding:12px 14px;max-width:1200px;margin:auto;display:grid;grid-template-c
 .lei{flex:none;font-size:13px;color:var(--mu)}
 .si.pri{flex-wrap:wrap;min-width:0}.si.pri span.pnm{flex:1 1 140px;min-width:0}
 .si.pri span.pf{display:flex;align-items:center;gap:6px;flex:0 0 auto;margin-left:auto}
-.dpin{width:58px}.si.dsc .dpin{color:#fff;background:#b3261e;border-color:#d2421b}
+.dpin{width:58px}.gpin{width:76px;font-size:15px}.si.dsc .dpin{color:#fff;background:#b3261e;border-color:#d2421b}
 .si small.fin{display:block;font-size:13px;font-weight:600;color:#ff8a65}
 .rl{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
 .rbs{display:flex;gap:6px;flex:none;margin-left:auto}
@@ -156,14 +156,14 @@ main{padding:12px 14px;max-width:1200px;margin:auto;display:grid;grid-template-c
 
 <script src="../js/config.js?v=51d40600"></script>
 <script type="module">
-import * as S from "../js/store.js?v=210db6b8";
+import * as S from "../js/store.js?v=0cdee7f8";
 
 const T = {
  ru:{opTitle:"Приложение оператора",enter:"Войти",email:"Логин",pass:"Пароль",badLogin:"Неверный логин или пароль",
   testMode:"Тестовый режим: Firebase не подключён, заказы видны только в этом браузере. Войти можно с любыми данными.",
   open:"Принимаем заказы",closed:"Приём закрыт",soundOff:"Звук выключен — нажмите, чтобы слышать новые заказы",soundOn:"Включить звук",
   ordersToday:"заказов сегодня",revToday:"лей сегодня",avgCheck:"средний чек",
-  t_new:"Новые",t_work:"В работе",t_done:"Готовые",t_stop:"Стоп-лист",t_rec:"⭐ Рекомендуем",t_price:"💰 Цены",t_fb:"💬 Отзывы",fbK:{complaint:"😕 Жалоба",wish:"💡 Пожелание",thanks:"❤️ Благодарность"},fbOrder:"заказ",fbDone:"✓ Обработано",fbUndo:"Вернуть",fbEmpty:"Жалоб и пожеланий пока нет. Форма — внизу сайта.",fbOpen:"Новые",fbClosed:"Обработанные",fbNew:"💬 Новое сообщение от клиента",prHint:"Измените цену или впишите скидку в % и нажмите Enter (или в другое место) — на сайте обновится сразу. Со скидкой клиент видит старую цену зачёркнутой и метку «−20%». Изменённые блюда выделены, ↺ возвращает цену из меню и убирает скидку.",prSearch:"Поиск блюда…",prWas:"в меню:",prSaved:"Цена сохранена — на сайте обновится сразу",prBad:"Введите цену от 1 до 10000",prResetAll:"Вернуть все цены из меню",prResetQ:"Вернуть все цены из меню?",prResetP:"Все изменённые цены вернутся к ценам из меню.",prChanged:"Изменено цен и скидок:",prFinal:"со скидкой:",prDisc:"Скидка",prBadD:"Скидка — от 0 до 90 %",lkTitle:"🔒 Цены защищены паролем",lkHint:"Введите пароль для цен. Доступ откроется на 15 минут или пока вы не уйдёте с этой вкладки.",lkPh:"Пароль для цен",lkBtn:"Открыть",lkBad:"Неверный пароль",lkWait:"Слишком много попыток — подождите 15 минут",lkUnset:"Пароль для цен ещё не задан. Добавьте его в файл api/config.php на хостинге (см. инструкцию), потом обновите страницу.",lkLock:"🔒 Закрыть",lkLeft:"Открыто ещё",lkMin:"мин",lkExp:"Доступ к ценам закрыт — введите пароль снова",prOk:"Вернуть",recHint:"Эти блюда показываются на сайте в блоке «Рекомендуем», в этом порядке. Лучше 4–8 блюд. Нажмите ☆ у блюда, чтобы добавить или убрать.",recNow:"Сейчас на сайте",recAll:"Все блюда",recEmpty:"Блок «Рекомендуем» скрыт — выберите блюда ниже.",recReset:"Вернуть как было",recUp:"Выше",recDown:"Ниже",recDel:"Убрать",recSaved:"Сохранено — на сайте обновится сразу",
+  t_new:"Новые",t_work:"В работе",t_done:"Готовые",t_stop:"Стоп-лист",t_rec:"⭐ Рекомендуем",t_price:"💰 Цены",t_fb:"💬 Отзывы",t_tv:"📺 ТВ",tvHint:"Какие страницы меню показывает каждый телевизор и сколько секунд держится одна страница. Экран применит изменения сам примерно за 10 секунд.",tvPages:"Страницы",tvTime:"Перелистывание",tvSec:"сек",tvOne:"Выбрана одна страница — экран не перелистывается.",tvSaved:"Сохранено — телевизор обновится примерно за 10 секунд",tvNeed:"Должна остаться хотя бы одна страница",tvOpen:"Открыть экран",fbK:{complaint:"😕 Жалоба",wish:"💡 Пожелание",thanks:"❤️ Благодарность"},fbOrder:"заказ",fbDone:"✓ Обработано",fbUndo:"Вернуть",fbEmpty:"Жалоб и пожеланий пока нет. Форма — внизу сайта.",fbOpen:"Новые",fbClosed:"Обработанные",fbNew:"💬 Новое сообщение от клиента",prHint:"Измените цену, граммы или впишите скидку в % и нажмите Enter (или в другое место) — на сайте обновится сразу. Со скидкой клиент видит старую цену зачёркнутой и метку «−20%». Изменённые блюда выделены, ↺ возвращает цену из меню и убирает скидку.",prSearch:"Поиск блюда…",prWas:"в меню:",prSaved:"Цена сохранена — на сайте обновится сразу",prBad:"Введите цену от 1 до 10000",prResetAll:"Вернуть все цены из меню",prResetQ:"Вернуть все цены из меню?",prResetP:"Все изменённые цены вернутся к ценам из меню.",prChanged:"Изменено цен и скидок:",prFinal:"со скидкой:",prDisc:"Скидка",prBadD:"Скидка — от 0 до 90 %",prGr:"Граммы",prBadG:"Граммы: число или два через /, например 250 или 150/50",prSavedG:"Граммы сохранены — на сайте и ТВ обновится сразу",lkTitle:"🔒 Цены защищены паролем",lkHint:"Введите пароль для цен. Доступ откроется на 15 минут или пока вы не уйдёте с этой вкладки.",lkPh:"Пароль для цен",lkBtn:"Открыть",lkBad:"Неверный пароль",lkWait:"Слишком много попыток — подождите 15 минут",lkUnset:"Пароль для цен ещё не задан. Добавьте его в файл api/config.php на хостинге (см. инструкцию), потом обновите страницу.",lkLock:"🔒 Закрыть",lkLeft:"Открыто ещё",lkMin:"мин",lkExp:"Доступ к ценам закрыт — введите пароль снова",prOk:"Вернуть",recHint:"Эти блюда показываются на сайте в блоке «Рекомендуем», в этом порядке. Лучше 4–8 блюд. Нажмите ☆ у блюда, чтобы добавить или убрать.",recNow:"Сейчас на сайте",recAll:"Все блюда",recEmpty:"Блок «Рекомендуем» скрыт — выберите блюда ниже.",recReset:"Вернуть как было",recUp:"Выше",recDown:"Ниже",recDel:"Убрать",recSaved:"Сохранено — на сайте обновится сразу",
   s_new:"Новый",s_accepted:"Принят",s_cooking:"Готовится",s_ready:"Приготовлен",s_delivery:"В пути",s_done:"Выполнен",s_cancelled:"Отменён",
   delivery:"🛵 Доставка",pickup:"🏃 Самовывоз",min:"мин назад",now:"только что",
   a_accept:"✓ Принять",a_cook:"🍳 Готовится",a_cooked:"🍽 Приготовлен",rdQ:"Через сколько заказ #{n} будет готов?",rdP:"Время уйдёт курьерам в Telegram, чтобы курьер подъехал вовремя.",rdMin:"мин",rdAt:"Будет готов к",rdGo:"🍳 Готовится · отправить",rdBack:"Отмена",rdCard:"⏱ Готов к",a_deliv:"🛵 Отправить",a_ready:"✓ Выдан",a_done:"✓ Доставлен",a_cancel:"Отменить",
@@ -176,7 +176,7 @@ const T = {
   testMode:"Mod de test: Firebase nu e conectat, comenzile se văd doar în acest browser. Puteți intra cu orice date.",
   open:"Primim comenzi",closed:"Comenzi oprite",soundOff:"Sunetul e oprit — apăsați ca să auziți comenzile noi",soundOn:"Pornește sunetul",
   ordersToday:"comenzi azi",revToday:"lei azi",avgCheck:"bon mediu",
-  t_new:"Noi",t_work:"În lucru",t_done:"Finalizate",t_stop:"Stop-listă",t_rec:"⭐ Recomandăm",t_price:"💰 Prețuri",t_fb:"💬 Mesaje",fbK:{complaint:"😕 Reclamație",wish:"💡 Sugestie",thanks:"❤️ Mulțumire"},fbOrder:"comanda",fbDone:"✓ Rezolvat",fbUndo:"Readu",fbEmpty:"Nu sunt reclamații sau sugestii. Formularul e jos pe site.",fbOpen:"Noi",fbClosed:"Rezolvate",fbNew:"💬 Mesaj nou de la client",prHint:"Schimbați prețul sau scrieți reducerea în % și apăsați Enter (sau atingeți în altă parte) — pe site se actualizează imediat. La reducere clientul vede prețul vechi tăiat și eticheta «−20%». ↺ revine la prețul din meniu și scoate reducerea.",prSearch:"Căutare preparat…",prWas:"în meniu:",prSaved:"Preț salvat — pe site se actualizează imediat",prBad:"Introduceți un preț între 1 și 10000",prResetAll:"Revino la prețurile din meniu",prResetQ:"Reveniți la toate prețurile din meniu?",prResetP:"Toate prețurile schimbate vor reveni la cele din meniu.",prChanged:"Prețuri și reduceri schimbate:",prFinal:"cu reducere:",prDisc:"Reducere",prBadD:"Reducerea — de la 0 la 90 %",lkTitle:"🔒 Prețurile sunt protejate cu parolă",lkHint:"Introduceți parola pentru prețuri. Accesul se deschide pentru 15 minute sau până ieșiți din această filă.",lkPh:"Parola pentru prețuri",lkBtn:"Deschide",lkBad:"Parolă greșită",lkWait:"Prea multe încercări — așteptați 15 minute",lkUnset:"Parola pentru prețuri nu este setată încă. Adăugați-o în fișierul api/config.php pe hosting, apoi reîncărcați pagina.",lkLock:"🔒 Închide",lkLeft:"Deschis încă",lkMin:"min",lkExp:"Accesul la prețuri s-a închis — introduceți parola din nou",prOk:"Revino",recHint:"Aceste preparate apar pe site în blocul «Recomandăm», în această ordine. Ideal 4–8 preparate. Apăsați ☆ ca să adăugați sau să scoateți.",recNow:"Acum pe site",recAll:"Toate preparatele",recEmpty:"Blocul «Recomandăm» e ascuns — alegeți preparate mai jos.",recReset:"Revino la implicit",recUp:"Mai sus",recDown:"Mai jos",recDel:"Scoate",recSaved:"Salvat — pe site se actualizează imediat",
+  t_new:"Noi",t_work:"În lucru",t_done:"Finalizate",t_stop:"Stop-listă",t_rec:"⭐ Recomandăm",t_price:"💰 Prețuri",t_fb:"💬 Mesaje",t_tv:"📺 TV",tvHint:"Ce pagini de meniu arată fiecare televizor și câte secunde stă o pagină. Ecranul aplică schimbările singur în ~10 secunde.",tvPages:"Pagini",tvTime:"Schimbare pagină",tvSec:"sec",tvOne:"E aleasă o singură pagină — ecranul nu se schimbă.",tvSaved:"Salvat — televizorul se actualizează în ~10 secunde",tvNeed:"Trebuie să rămână cel puțin o pagină",tvOpen:"Deschide ecranul",fbK:{complaint:"😕 Reclamație",wish:"💡 Sugestie",thanks:"❤️ Mulțumire"},fbOrder:"comanda",fbDone:"✓ Rezolvat",fbUndo:"Readu",fbEmpty:"Nu sunt reclamații sau sugestii. Formularul e jos pe site.",fbOpen:"Noi",fbClosed:"Rezolvate",fbNew:"💬 Mesaj nou de la client",prHint:"Schimbați prețul, gramajul sau scrieți reducerea în % și apăsați Enter (sau atingeți în altă parte) — pe site se actualizează imediat. La reducere clientul vede prețul vechi tăiat și eticheta «−20%». ↺ revine la prețul din meniu și scoate reducerea.",prSearch:"Căutare preparat…",prWas:"în meniu:",prSaved:"Preț salvat — pe site se actualizează imediat",prBad:"Introduceți un preț între 1 și 10000",prResetAll:"Revino la prețurile din meniu",prResetQ:"Reveniți la toate prețurile din meniu?",prResetP:"Toate prețurile schimbate vor reveni la cele din meniu.",prChanged:"Prețuri și reduceri schimbate:",prFinal:"cu reducere:",prDisc:"Reducere",prBadD:"Reducerea — de la 0 la 90 %",prGr:"Grame",prBadG:"Grame: un număr sau două cu /, de ex. 250 sau 150/50",prSavedG:"Gramajul salvat — pe site și TV se actualizează imediat",lkTitle:"🔒 Prețurile sunt protejate cu parolă",lkHint:"Introduceți parola pentru prețuri. Accesul se deschide pentru 15 minute sau până ieșiți din această filă.",lkPh:"Parola pentru prețuri",lkBtn:"Deschide",lkBad:"Parolă greșită",lkWait:"Prea multe încercări — așteptați 15 minute",lkUnset:"Parola pentru prețuri nu este setată încă. Adăugați-o în fișierul api/config.php pe hosting, apoi reîncărcați pagina.",lkLock:"🔒 Închide",lkLeft:"Deschis încă",lkMin:"min",lkExp:"Accesul la prețuri s-a închis — introduceți parola din nou",prOk:"Revino",recHint:"Aceste preparate apar pe site în blocul «Recomandăm», în această ordine. Ideal 4–8 preparate. Apăsați ☆ ca să adăugați sau să scoateți.",recNow:"Acum pe site",recAll:"Toate preparatele",recEmpty:"Blocul «Recomandăm» e ascuns — alegeți preparate mai jos.",recReset:"Revino la implicit",recUp:"Mai sus",recDown:"Mai jos",recDel:"Scoate",recSaved:"Salvat — pe site se actualizează imediat",
   s_new:"Nouă",s_accepted:"Acceptată",s_cooking:"Se gătește",s_ready:"Pregătită",s_delivery:"În livrare",s_done:"Finalizată",s_cancelled:"Anulată",
   delivery:"🛵 Livrare",pickup:"🏃 Ridicare",min:"min în urmă",now:"chiar acum",
   a_accept:"✓ Acceptă",a_cook:"🍳 Se gătește",a_cooked:"🍽 Pregătită",rdQ:"În cât timp va fi gata comanda #{n}?",rdP:"Ora ajunge la curieri în Telegram, ca să vină la timp.",rdMin:"min",rdAt:"Gata la",rdGo:"🍳 Se gătește · trimite",rdBack:"Anulează",rdCard:"⏱ Gata la",a_deliv:"🛵 Trimite",a_ready:"✓ Ridicată",a_done:"✓ Livrată",a_cancel:"Anulează",
@@ -272,19 +272,20 @@ const GROUP = { new: ["new"], work: ["accepted", "cooking", "ready", "delivery"]
 function renderAll() {
   if ($("app").classList.contains("hide")) return;
   // не перерисовывать, пока оператор вводит цену
-  const ae = document.activeElement; if (tab === "price" && ae && ae.matches && ae.matches(".pin,#prq,#lkp")) return;
+  const ae = document.activeElement; if ((tab === "price" || tab === "tv") && ae && ae.matches && ae.matches(".pin,#prq,#lkp")) return;
   const ob = $("openBtn"); ob.className = "open " + (settings.open ? "on" : "off"); ob.textContent = settings.open ? "● " + t("open") : "■ " + t("closed");
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const tod = orders.filter((o) => o.createdAt >= today.getTime() && o.status !== "cancelled");
   const sum = tod.reduce((s, o) => s + (o.total || 0), 0);
   $("stN").textContent = tod.length; $("stS").textContent = sum; $("stA").textContent = tod.length ? Math.round(sum / tod.length) : 0;
   const c = (g) => orders.filter((o) => GROUP[g].includes(o.status)).length;
-  $("tabs").innerHTML = ["new", "work", "done", "stop", "rec", "price", "fb"].map((k) =>
-    `<button class="tab${tab === k ? " on" : ""}" data-tab="${k}">${t("t_" + k)}${k === "fb" ? (fbOpenN() ? `<span class="cnt" style="background:#d2421b;color:#fff">${fbOpenN()}</span>` : "") : k !== "stop" && k !== "rec" && k !== "price" ? `<span class="cnt">${k === "done" ? orders.filter((o) => o.status === "done" && o.createdAt >= today.getTime()).length : c(k)}</span>` : ""}</button>`).join("");
+  $("tabs").innerHTML = ["new", "work", "done", "stop", "rec", "price", "fb", "tv"].map((k) =>
+    `<button class="tab${tab === k ? " on" : ""}" data-tab="${k}">${t("t_" + k)}${k === "fb" ? (fbOpenN() ? `<span class="cnt" style="background:#d2421b;color:#fff">${fbOpenN()}</span>` : "") : k !== "stop" && k !== "rec" && k !== "price" && k !== "tv" ? `<span class="cnt">${k === "done" ? orders.filter((o) => o.status === "done" && o.createdAt >= today.getTime()).length : c(k)}</span>` : ""}</button>`).join("");
   if (tab === "stop") return renderStop();
   if (tab === "rec") return renderRec();
   if (tab === "price") return renderPrice();
   if (tab === "fb") return renderFb();
+  if (tab === "tv") return renderTv();
   const list = orders.filter((o) => GROUP[tab].includes(o.status));
   if (tab !== "new") list.sort((a, b) => (tab === "work" ? a.createdAt - b.createdAt : b.updatedAt - a.updatedAt));
   else list.sort((a, b) => a.createdAt - b.createdAt);
@@ -293,6 +294,32 @@ function renderAll() {
 function ago(ms) { const m = Math.floor((Date.now() - ms) / 60000); return m < 1 ? t("now") : `${m} ${t("min")}`; }
 function hm(ms) { return new Date(ms).toLocaleTimeString("ro-MD", { hour: "2-digit", minute: "2-digit" }); }
 let blocked = [];
+/* ---------- экраны меню (ТВ) ---------- */
+const TVS = {
+  tv1: { name: "ТВ 1", def: { pages: ["kids"], interval: 20 }, pages: { kids: { ru: "Страница 1 — с Meniu Kids", ro: "Pagina 1 — cu Meniu Kids" }, salate: { ru: "Страница 2 — с салатами", ro: "Pagina 2 — cu salate" } } },
+  tv2: { name: "ТВ 2", def: { pages: ["asia", "sushi"], interval: 25 }, pages: { asia: { ru: "Asia — вок, супы, поке", ro: "Asia — wok, supe, poke" }, sushi: { ru: "Суши", ro: "Sushi" } } },
+};
+const tvCfg = (k) => { const t = settings.tv && settings.tv[k] || {}, d = TVS[k].def;
+  return { pages: Array.isArray(t.pages) && t.pages.length ? t.pages : d.pages, interval: +t.interval >= 5 ? +t.interval : d.interval }; };
+async function saveTv(k, patch) {
+  const all = {}; Object.keys(TVS).forEach((x) => { all[x] = tvCfg(x); }); all[k] = { ...all[k], ...patch };
+  settings = { ...settings, tv: all }; renderAll();
+  try { await S.setSettings({ tv: all }); toast(t("tvSaved")); } catch (err) { toast("Error: " + err.message); }
+}
+function renderTv() {
+  $("list").innerHTML = `<div class="stop" style="max-width:640px"><p style="color:var(--mu);font-size:14px">${t("tvHint")}</p>
+  ${Object.keys(TVS).map((k) => { const c = tvCfg(k), T = TVS[k];
+    return `<div class="o" style="margin:12px 0"><div class="oh"><b style="font-size:18px">📺 ${T.name}</b>
+      <a href="/${k}/" target="_blank" rel="noopener" style="margin-left:auto;color:var(--or);font-size:14px">${t("tvOpen")} ↗</a></div>
+      <div style="margin-top:10px;font-size:13px;color:var(--mu);font-weight:700">${t("tvPages")}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">${Object.keys(T.pages).map((p) => `<button class="btn ${c.pages.includes(p) ? "y" : "x"}" data-tvk="${k}" data-tvp="${p}">${c.pages.includes(p) ? "✓ " : ""}${T.pages[p][L] || T.pages[p].ru}</button>`).join("")}</div>
+      <div style="margin-top:14px;font-size:13px;color:var(--mu);font-weight:700">${t("tvTime")}</div>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:6px;${c.pages.length < 2 ? "opacity:.45" : ""}">
+        <button class="btn x" data-tvk="${k}" data-tvd="-5" style="min-width:56px">−5</button>
+        <input class="pin" type="number" inputmode="numeric" min="5" max="600" data-tvi="${k}" value="${c.interval}" style="width:90px"><b class="lei">${t("tvSec")}</b>
+        <button class="btn x" data-tvk="${k}" data-tvd="5" style="min-width:56px">+5</button></div>
+      ${c.pages.length < 2 ? `<p style="font-size:13px;color:var(--mu);margin:8px 0 0">${t("tvOne")}</p>` : ""}</div>`; }).join("")}</div>`;
+}
 /* ---------- жалобы и пожелания ---------- */
 let feedback = [], fbSeen = null;
 const fbOpenN = () => feedback.filter((f) => !f.done).length;
@@ -389,6 +416,9 @@ const prMap = () => (settings.prices && typeof settings.prices === "object" && !
 const priceOf = (m) => { const v = +prMap()[m.id]; return v > 0 ? v : m.price; };
 const dcMap = () => (settings.discounts && typeof settings.discounts === "object" && !Array.isArray(settings.discounts) ? settings.discounts : {});
 const discOf = (m) => { const d = Math.round(+dcMap()[m.id] || 0); return d >= 1 && d <= 90 ? d : 0; };
+const gmMap = () => (settings.grams && typeof settings.grams === "object" && !Array.isArray(settings.grams) ? settings.grams : {});
+const gOf = (m) => { const g = gmMap()[m.id]; return typeof g === "string" && g.trim() ? g.trim() : (m.g || ""); };
+const gChg = (m) => gOf(m) !== (m.g || "");
 function prFilter() {
   const q = prQ.trim().toLowerCase();
   document.querySelectorAll("#list .si[data-n]").forEach((el) => { el.style.display = !q || el.dataset.n.includes(q) ? "" : "none"; });
@@ -397,20 +427,33 @@ function prFilter() {
 function renderPrice() {
   if (!admOk()) return renderLock();
   const cats = window.CATEGORIES || [], pr = prMap();
-  const n = MENU.filter((m) => (+pr[m.id] > 0 && +pr[m.id] !== m.price) || discOf(m)).length;
+  const n = MENU.filter((m) => (+pr[m.id] > 0 && +pr[m.id] !== m.price) || discOf(m) || gChg(m)).length;
   const pic = (m, c) => m.img ? `<img src="../${m.img}" alt="" style="object-fit:contain;background:#222">` : `<span style="flex:0 0 46px;text-align:center;font-size:22px">${c.icon}</span>`;
   $("list").innerHTML = `<div class="stop"><p style="color:var(--mu);font-size:14px">${t("prHint")}</p>
     <input id="prq" class="prq" type="search" placeholder="${t("prSearch")}" value="${esc(prQ)}">
     <p style="font-size:13px;color:var(--mu);margin:6px 0">${adm.until - Date.now() < 3e8 ? `${t("lkLeft")} ${Math.max(1, Math.ceil((adm.until - Date.now()) / 60000))} ${t("lkMin")} · ` : ""}<button class="ib" data-lock="1">${t("lkLock")}</button></p>
     ${n ? `<p style="font-size:14px;margin:8px 0">${t("prChanged")} <b>${n}</b> &nbsp;<button class="ib" data-prresetall="1">${t("prResetAll")}</button></p>` : ""}
     ${cats.map((c) => { const items = MENU.filter((m) => m.cat === c.id); if (!items.length) return "";
-      return `<div class="prc"><h3>${c.icon} ${c[L] || c.ro}</h3><div class="sl">${items.map((m) => { const cur = priceOf(m), d = discOf(m), ch = cur !== m.price || d;
+      return `<div class="prc"><h3>${c.icon} ${c[L] || c.ro}</h3><div class="sl">${items.map((m) => { const cur = priceOf(m), d = discOf(m), ch = cur !== m.price || d || gChg(m);
         const fin = d ? Math.round(cur * (100 - d) / 100) : cur;
-        return `<div class="si pri${ch ? " chg" : ""}${d ? " dsc" : ""}" data-n="${esc((m.name + " " + (m.nameRu || "")).toLowerCase())}">${pic(m, c)}<span class="pnm">${esc(m.name)}${cur !== m.price ? `<small class="was">${t("prWas")} ${m.price} lei</small>` : ""}${d ? `<small class="fin">${t("prFinal")} <b>${fin} lei</b> (−${d}%)</small>` : ""}</span>
+        return `<div class="si pri${ch ? " chg" : ""}${d ? " dsc" : ""}" data-n="${esc((m.name + " " + (m.nameRu || "")).toLowerCase())}">${pic(m, c)}<span class="pnm">${esc(m.name)}${cur !== m.price ? `<small class="was">${t("prWas")} ${m.price} lei</small>` : ""}${d ? `<small class="fin">${t("prFinal")} <b>${fin} lei</b> (−${d}%)</small>` : ""}${gChg(m) ? `<small class="was">${t("prWas")} ${m.g ? esc(m.g) + " g" : "—"}</small>` : ""}</span>
           <span class="pf"><input class="pin" type="number" inputmode="numeric" min="1" max="10000" step="1" data-price="${m.id}" value="${cur}" aria-label="${esc(m.name)}"><b class="lei">lei</b>
           <input class="pin dpin" type="number" inputmode="numeric" min="0" max="90" step="1" data-disc="${m.id}" value="${d || ""}" placeholder="0" aria-label="${t("prDisc")} ${esc(m.name)}"><b class="lei">%</b>
+          <input class="pin gpin" type="text" inputmode="numeric" maxlength="11" data-gram="${m.id}" value="${esc(gOf(m))}" placeholder="—" aria-label="${t("prGr")} ${esc(m.name)}"><b class="lei">g</b>
           ${ch ? `<button class="ib" data-prreset="${m.id}" title="${m.price} lei">↺</button>` : ""}</span></div>`; }).join("")}</div></div>`; }).join("")}</div>`;
   prFilter();
+}
+async function saveGram(id, raw) {
+  const m = MENU.find((x) => x.id === id); if (!m) return;
+  const v = String(raw).trim().replace(/\s+/g, "").replace(/g$/i, "");
+  if (v && !/^\d{1,4}(\/\d{1,4})?$/.test(v)) { toast(t("prBadG")); renderAll(); return; }
+  if (v === gOf(m)) return;
+  const gm = { ...gmMap() }; if (!v || v === (m.g || "")) delete gm[id]; else gm[id] = v;
+  const patch = { grams: Object.keys(gm).length ? gm : null };
+  settings = { ...settings, ...patch };
+  try { await S.setSettings(patch); toast(t("prSavedG")); }
+  catch (err) { if (err.code === "admin") { adm.until = 0; toast(t("lkExp")); } else toast("Error: " + err.message); }
+  renderAll();
 }
 async function savePrices(pr, dc) {
   const clean = {}; Object.entries(pr).forEach(([k, v]) => { const m = MENU.find((x) => x.id === k); if (m && v > 0 && v !== m.price) clean[k] = v; });
@@ -438,7 +481,7 @@ async function saveDisc(id, raw) {
   const dc = { ...dcMap() }; if (v) dc[id] = v; else delete dc[id];
   await savePrices(prMap(), dc);
 }
-document.addEventListener("change", (e) => { const el = e.target; if (el.dataset && el.dataset.price) savePrice(el.dataset.price, el.value); if (el.dataset && el.dataset.disc) saveDisc(el.dataset.disc, el.value); });
+document.addEventListener("change", (e) => { const el = e.target; if (el.dataset && el.dataset.price) savePrice(el.dataset.price, el.value); if (el.dataset && el.dataset.disc) saveDisc(el.dataset.disc, el.value); if (el.dataset && el.dataset.gram) saveGram(el.dataset.gram, el.value); if (el.dataset && el.dataset.tvi) { const v = Math.round(+el.value); if (v >= 5 && v <= 600) saveTv(el.dataset.tvi, { interval: v }); else renderAll(); } });
 document.addEventListener("keydown", (e) => { const el = e.target; if (e.key === "Enter" && el.classList && el.classList.contains("pin")) { e.preventDefault(); el.blur(); } });
 document.addEventListener("input", (e) => { if (e.target.id === "prq") { prQ = e.target.value; prFilter(); } });
 
@@ -485,6 +528,10 @@ function readyPicker(o) {
 document.addEventListener("click", async (e) => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.lock) { admLeave(); renderAll(); return; }
+  if (b.dataset.tvk && b.dataset.tvp) { const k = b.dataset.tvk, p = b.dataset.tvp, c = tvCfg(k);
+    let pages = c.pages.includes(p) ? c.pages.filter((x) => x !== p) : Object.keys(TVS[k].pages).filter((x) => x === p || c.pages.includes(x));
+    if (!pages.length) { toast(t("tvNeed")); return; } saveTv(k, { pages }); return; }
+  if (b.dataset.tvk && b.dataset.tvd) { const k = b.dataset.tvk; saveTv(k, { interval: Math.max(5, Math.min(600, tvCfg(k).interval + +b.dataset.tvd)) }); return; }
   if (b.dataset.fb) { b.disabled = true; const f = feedback.find((x) => x.id === b.dataset.fb); const v = b.dataset.fbdone === "1";
     if (f) f.done = v; renderAll(); try { await S.setFeedbackDone(b.dataset.fb, v); } catch (err) { toast("Error: " + err.message); } return; }
   if (b.dataset.tab) { if (tab === "price" && b.dataset.tab !== "price") admLeave(); tab = b.dataset.tab; renderAll(); scrollTo(0, 0); return; }
@@ -494,8 +541,10 @@ document.addEventListener("click", async (e) => {
   if (b.dataset.rec) { const r = recList(); const i = r.indexOf(b.dataset.rec); if (i > -1) r.splice(i, 1); else r.push(b.dataset.rec); setRec(r); return; }
   if (b.dataset.recmove) { const r = recList(); const i = r.indexOf(b.dataset.recmove), j = i + +b.dataset.d; if (i > -1 && j >= 0 && j < r.length) { [r[i], r[j]] = [r[j], r[i]]; setRec(r); } return; }
   if (b.dataset.recreset) { setRec(null); return; }
-  if (b.dataset.prreset) { const pr = { ...prMap() }, dc = { ...dcMap() }; delete pr[b.dataset.prreset]; delete dc[b.dataset.prreset]; savePrices(pr, dc); return; }
-  if (b.dataset.prresetall) { confirmBox(t("prResetQ"), t("prResetP"), t("prOk"), () => savePrices({}, {})); return; }
+  if (b.dataset.prreset) { const pr = { ...prMap() }, dc = { ...dcMap() }, gm = { ...gmMap() }, id = b.dataset.prreset; delete pr[id]; delete dc[id];
+    if (id in gm) { delete gm[id]; S.setSettings({ grams: Object.keys(gm).length ? gm : null }).catch(() => {}); settings = { ...settings, grams: Object.keys(gm).length ? gm : null }; }
+    savePrices(pr, dc); return; }
+  if (b.dataset.prresetall) { confirmBox(t("prResetQ"), t("prResetP"), t("prOk"), () => { S.setSettings({ grams: null }).catch(() => {}); settings = { ...settings, grams: null }; savePrices({}, {}); }); return; }
   if (b.dataset.block) { const d = b.dataset; confirmBox(t("blockQ").replace("{p}", d.block), t("blockP"), t("a_block"), async () => {
       try { await S.setBlocked(d.block, true, d.bname); if (d.bst === "new") await S.setStatus(d.bid, "cancelled"); toast(t("blkDone")); } catch (err) { toast("Error: " + err.message); } }); return; }
   if (b.dataset.unblock) { try { await S.setBlocked(b.dataset.unblock, false); toast(t("unblkDone")); } catch (err) { toast("Error: " + err.message); } return; }

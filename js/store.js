@@ -169,6 +169,15 @@ export function watchOrder(id, cb) {
   return () => off();
 }
 
+// Оператор, история: заказы за период [from, to) одним запросом
+export async function ordersBetween(from, to) {
+  if (API) return call("orders", { q: "&since=" + from + "&until=" + to });
+  if (!LIVE) return Object.values(LS.get("lg_orders", {})).filter((o) => o.createdAt >= from && o.createdAt < to).sort((a, b) => b.createdAt - a.createdAt);
+  const { db, m } = await loadFirebase();
+  const q = m.query(m.collection(db, "orders"), m.where("createdAt", ">=", m.Timestamp.fromMillis(from)), m.where("createdAt", "<", m.Timestamp.fromMillis(to)), m.orderBy("createdAt", "desc"));
+  return (await m.getDocs(q)).docs.map((d) => norm(d.id, d.data()));
+}
+
 // Оператор: все заказы с указанного момента, новые сверху
 export function watchOrders(sinceMs, cb, onErr) {
   if (API) return api.watchOrders(sinceMs, cb, onErr);

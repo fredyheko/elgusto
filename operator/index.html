@@ -156,14 +156,14 @@ main{padding:12px 14px;max-width:1200px;margin:auto;display:grid;grid-template-c
 
 <script src="../js/config.js?v=51d40600"></script>
 <script type="module">
-import * as S from "../js/store.js?v=0cdee7f8";
+import * as S from "../js/store.js?v=9b83c6bf";
 
 const T = {
  ru:{opTitle:"Приложение оператора",enter:"Войти",email:"Логин",pass:"Пароль",badLogin:"Неверный логин или пароль",
   testMode:"Тестовый режим: Firebase не подключён, заказы видны только в этом браузере. Войти можно с любыми данными.",
   open:"Принимаем заказы",closed:"Приём закрыт",soundOff:"Звук выключен — нажмите, чтобы слышать новые заказы",soundOn:"Включить звук",
   ordersToday:"заказов сегодня",revToday:"лей сегодня",avgCheck:"средний чек",
-  t_new:"Новые",t_work:"В работе",t_done:"Готовые",t_stop:"Стоп-лист",t_rec:"⭐ Рекомендуем",t_price:"💰 Цены",t_fb:"💬 Отзывы",t_tv:"📺 ТВ",tvHint:"Какие страницы меню показывает каждый телевизор и сколько секунд держится одна страница. Экран применит изменения сам примерно за 10 секунд.",tvPages:"Страницы",tvTime:"Перелистывание",tvSec:"сек",tvOne:"Выбрана одна страница — экран не перелистывается.",tvSaved:"Сохранено — телевизор обновится примерно за 10 секунд",tvNeed:"Должна остаться хотя бы одна страница",tvOpen:"Открыть экран",fbK:{complaint:"😕 Жалоба",wish:"💡 Пожелание",thanks:"❤️ Благодарность"},fbOrder:"заказ",fbDone:"✓ Обработано",fbUndo:"Вернуть",fbEmpty:"Жалоб и пожеланий пока нет. Форма — внизу сайта.",fbOpen:"Новые",fbClosed:"Обработанные",fbNew:"💬 Новое сообщение от клиента",prHint:"Измените цену, граммы или впишите скидку в % и нажмите Enter (или в другое место) — на сайте обновится сразу. Со скидкой клиент видит старую цену зачёркнутой и метку «−20%». Изменённые блюда выделены, ↺ возвращает цену из меню и убирает скидку.",prSearch:"Поиск блюда…",prWas:"в меню:",prSaved:"Цена сохранена — на сайте обновится сразу",prBad:"Введите цену от 1 до 10000",prResetAll:"Вернуть все цены из меню",prResetQ:"Вернуть все цены из меню?",prResetP:"Все изменённые цены вернутся к ценам из меню.",prChanged:"Изменено цен и скидок:",prFinal:"со скидкой:",prDisc:"Скидка",prBadD:"Скидка — от 0 до 90 %",prGr:"Граммы",prBadG:"Граммы: число или два через /, например 250 или 150/50",prSavedG:"Граммы сохранены — на сайте и ТВ обновится сразу",lkTitle:"🔒 Цены защищены паролем",lkHint:"Введите пароль для цен. Доступ откроется на 15 минут или пока вы не уйдёте с этой вкладки.",lkPh:"Пароль для цен",lkBtn:"Открыть",lkBad:"Неверный пароль",lkWait:"Слишком много попыток — подождите 15 минут",lkUnset:"Пароль для цен ещё не задан. Добавьте его в файл api/config.php на хостинге (см. инструкцию), потом обновите страницу.",lkLock:"🔒 Закрыть",lkLeft:"Открыто ещё",lkMin:"мин",lkExp:"Доступ к ценам закрыт — введите пароль снова",prOk:"Вернуть",recHint:"Эти блюда показываются на сайте в блоке «Рекомендуем», в этом порядке. Лучше 4–8 блюд. Нажмите ☆ у блюда, чтобы добавить или убрать.",recNow:"Сейчас на сайте",recAll:"Все блюда",recEmpty:"Блок «Рекомендуем» скрыт — выберите блюда ниже.",recReset:"Вернуть как было",recUp:"Выше",recDown:"Ниже",recDel:"Убрать",recSaved:"Сохранено — на сайте обновится сразу",
+  t_new:"Новые",t_work:"В работе",t_done:"Готовые",t_stop:"Стоп-лист",t_rec:"⭐ Рекомендуем",t_price:"💰 Цены",t_fb:"💬 Отзывы",t_tv:"📺 ТВ",t_hist:"📅 История",hToday:"Сегодня",hPrev:"← День назад",hNext:"День вперёд →",hOrders:"заказов",hSum:"выручка, лей",hAvg:"средний чек",hDel:"доставка",hPick:"самовывоз",hCanc:"отменено",hTop:"Чаще всего заказывали",hEmpty:"В этот день заказов нет.",hLoad:"Загрузка…",hErr:"Не удалось загрузить — проверьте интернет",hCsv:"⬇ Скачать в Excel",hNote:"Выручка и средний чек — без отменённых заказов.",hDeliv:"🛵 Доставка",hPickup:"🏃 Самовывоз",tvHint:"Какие страницы меню показывает каждый телевизор и сколько секунд держится одна страница. Экран применит изменения сам примерно за 10 секунд.",tvPages:"Страницы",tvTime:"Перелистывание",tvSec:"сек",tvOne:"Выбрана одна страница — экран не перелистывается.",tvSaved:"Сохранено — телевизор обновится примерно за 10 секунд",tvNeed:"Должна остаться хотя бы одна страница",tvOpen:"Открыть экран",fbK:{complaint:"😕 Жалоба",wish:"💡 Пожелание",thanks:"❤️ Благодарность"},fbOrder:"заказ",fbDone:"✓ Обработано",fbUndo:"Вернуть",fbEmpty:"Жалоб и пожеланий пока нет. Форма — внизу сайта.",fbOpen:"Новые",fbClosed:"Обработанные",fbNew:"💬 Новое сообщение от клиента",prHint:"Измените цену, граммы или впишите скидку в % и нажмите Enter (или в другое место) — на сайте обновится сразу. Со скидкой клиент видит старую цену зачёркнутой и метку «−20%». Изменённые блюда выделены, ↺ возвращает цену из меню и убирает скидку.",prSearch:"Поиск блюда…",prWas:"в меню:",prSaved:"Цена сохранена — на сайте обновится сразу",prBad:"Введите цену от 1 до 10000",prResetAll:"Вернуть все цены из меню",prResetQ:"Вернуть все цены из меню?",prResetP:"Все изменённые цены вернутся к ценам из меню.",prChanged:"Изменено цен и скидок:",prFinal:"со скидкой:",prDisc:"Скидка",prBadD:"Скидка — от 0 до 90 %",prGr:"Граммы",prBadG:"Граммы: число или два через /, например 250 или 150/50",prSavedG:"Граммы сохранены — на сайте и ТВ обновится сразу",lkTitle:"🔒 Цены защищены паролем",lkHint:"Введите пароль для цен. Доступ откроется на 15 минут или пока вы не уйдёте с этой вкладки.",lkPh:"Пароль для цен",lkBtn:"Открыть",lkBad:"Неверный пароль",lkWait:"Слишком много попыток — подождите 15 минут",lkUnset:"Пароль для цен ещё не задан. Добавьте его в файл api/config.php на хостинге (см. инструкцию), потом обновите страницу.",lkLock:"🔒 Закрыть",lkLeft:"Открыто ещё",lkMin:"мин",lkExp:"Доступ к ценам закрыт — введите пароль снова",prOk:"Вернуть",recHint:"Эти блюда показываются на сайте в блоке «Рекомендуем», в этом порядке. Лучше 4–8 блюд. Нажмите ☆ у блюда, чтобы добавить или убрать.",recNow:"Сейчас на сайте",recAll:"Все блюда",recEmpty:"Блок «Рекомендуем» скрыт — выберите блюда ниже.",recReset:"Вернуть как было",recUp:"Выше",recDown:"Ниже",recDel:"Убрать",recSaved:"Сохранено — на сайте обновится сразу",
   s_new:"Новый",s_accepted:"Принят",s_cooking:"Готовится",s_ready:"Приготовлен",s_delivery:"В пути",s_done:"Выполнен",s_cancelled:"Отменён",
   delivery:"🛵 Доставка",pickup:"🏃 Самовывоз",min:"мин назад",now:"только что",
   a_accept:"✓ Принять",a_cook:"🍳 Готовится",a_cooked:"🍽 Приготовлен",rdQ:"Через сколько заказ #{n} будет готов?",rdP:"Время уйдёт курьерам в Telegram, чтобы курьер подъехал вовремя.",rdMin:"мин",rdAt:"Будет готов к",rdGo:"🍳 Готовится · отправить",rdBack:"Отмена",rdCard:"⏱ Готов к",a_deliv:"🛵 Отправить",a_ready:"✓ Выдан",a_done:"✓ Доставлен",a_cancel:"Отменить",
@@ -176,7 +176,7 @@ const T = {
   testMode:"Mod de test: Firebase nu e conectat, comenzile se văd doar în acest browser. Puteți intra cu orice date.",
   open:"Primim comenzi",closed:"Comenzi oprite",soundOff:"Sunetul e oprit — apăsați ca să auziți comenzile noi",soundOn:"Pornește sunetul",
   ordersToday:"comenzi azi",revToday:"lei azi",avgCheck:"bon mediu",
-  t_new:"Noi",t_work:"În lucru",t_done:"Finalizate",t_stop:"Stop-listă",t_rec:"⭐ Recomandăm",t_price:"💰 Prețuri",t_fb:"💬 Mesaje",t_tv:"📺 TV",tvHint:"Ce pagini de meniu arată fiecare televizor și câte secunde stă o pagină. Ecranul aplică schimbările singur în ~10 secunde.",tvPages:"Pagini",tvTime:"Schimbare pagină",tvSec:"sec",tvOne:"E aleasă o singură pagină — ecranul nu se schimbă.",tvSaved:"Salvat — televizorul se actualizează în ~10 secunde",tvNeed:"Trebuie să rămână cel puțin o pagină",tvOpen:"Deschide ecranul",fbK:{complaint:"😕 Reclamație",wish:"💡 Sugestie",thanks:"❤️ Mulțumire"},fbOrder:"comanda",fbDone:"✓ Rezolvat",fbUndo:"Readu",fbEmpty:"Nu sunt reclamații sau sugestii. Formularul e jos pe site.",fbOpen:"Noi",fbClosed:"Rezolvate",fbNew:"💬 Mesaj nou de la client",prHint:"Schimbați prețul, gramajul sau scrieți reducerea în % și apăsați Enter (sau atingeți în altă parte) — pe site se actualizează imediat. La reducere clientul vede prețul vechi tăiat și eticheta «−20%». ↺ revine la prețul din meniu și scoate reducerea.",prSearch:"Căutare preparat…",prWas:"în meniu:",prSaved:"Preț salvat — pe site se actualizează imediat",prBad:"Introduceți un preț între 1 și 10000",prResetAll:"Revino la prețurile din meniu",prResetQ:"Reveniți la toate prețurile din meniu?",prResetP:"Toate prețurile schimbate vor reveni la cele din meniu.",prChanged:"Prețuri și reduceri schimbate:",prFinal:"cu reducere:",prDisc:"Reducere",prBadD:"Reducerea — de la 0 la 90 %",prGr:"Grame",prBadG:"Grame: un număr sau două cu /, de ex. 250 sau 150/50",prSavedG:"Gramajul salvat — pe site și TV se actualizează imediat",lkTitle:"🔒 Prețurile sunt protejate cu parolă",lkHint:"Introduceți parola pentru prețuri. Accesul se deschide pentru 15 minute sau până ieșiți din această filă.",lkPh:"Parola pentru prețuri",lkBtn:"Deschide",lkBad:"Parolă greșită",lkWait:"Prea multe încercări — așteptați 15 minute",lkUnset:"Parola pentru prețuri nu este setată încă. Adăugați-o în fișierul api/config.php pe hosting, apoi reîncărcați pagina.",lkLock:"🔒 Închide",lkLeft:"Deschis încă",lkMin:"min",lkExp:"Accesul la prețuri s-a închis — introduceți parola din nou",prOk:"Revino",recHint:"Aceste preparate apar pe site în blocul «Recomandăm», în această ordine. Ideal 4–8 preparate. Apăsați ☆ ca să adăugați sau să scoateți.",recNow:"Acum pe site",recAll:"Toate preparatele",recEmpty:"Blocul «Recomandăm» e ascuns — alegeți preparate mai jos.",recReset:"Revino la implicit",recUp:"Mai sus",recDown:"Mai jos",recDel:"Scoate",recSaved:"Salvat — pe site se actualizează imediat",
+  t_new:"Noi",t_work:"În lucru",t_done:"Finalizate",t_stop:"Stop-listă",t_rec:"⭐ Recomandăm",t_price:"💰 Prețuri",t_fb:"💬 Mesaje",t_tv:"📺 TV",t_hist:"📅 Istoric",hToday:"Azi",hPrev:"← Ziua precedentă",hNext:"Ziua următoare →",hOrders:"comenzi",hSum:"încasări, lei",hAvg:"bon mediu",hDel:"livrare",hPick:"ridicare",hCanc:"anulate",hTop:"Cele mai comandate",hEmpty:"În această zi nu sunt comenzi.",hLoad:"Se încarcă…",hErr:"Nu s-a încărcat — verificați internetul",hCsv:"⬇ Descarcă Excel",hNote:"Încasările și bonul mediu — fără comenzile anulate.",hDeliv:"🛵 Livrare",hPickup:"🏃 Ridicare",tvHint:"Ce pagini de meniu arată fiecare televizor și câte secunde stă o pagină. Ecranul aplică schimbările singur în ~10 secunde.",tvPages:"Pagini",tvTime:"Schimbare pagină",tvSec:"sec",tvOne:"E aleasă o singură pagină — ecranul nu se schimbă.",tvSaved:"Salvat — televizorul se actualizează în ~10 secunde",tvNeed:"Trebuie să rămână cel puțin o pagină",tvOpen:"Deschide ecranul",fbK:{complaint:"😕 Reclamație",wish:"💡 Sugestie",thanks:"❤️ Mulțumire"},fbOrder:"comanda",fbDone:"✓ Rezolvat",fbUndo:"Readu",fbEmpty:"Nu sunt reclamații sau sugestii. Formularul e jos pe site.",fbOpen:"Noi",fbClosed:"Rezolvate",fbNew:"💬 Mesaj nou de la client",prHint:"Schimbați prețul, gramajul sau scrieți reducerea în % și apăsați Enter (sau atingeți în altă parte) — pe site se actualizează imediat. La reducere clientul vede prețul vechi tăiat și eticheta «−20%». ↺ revine la prețul din meniu și scoate reducerea.",prSearch:"Căutare preparat…",prWas:"în meniu:",prSaved:"Preț salvat — pe site se actualizează imediat",prBad:"Introduceți un preț între 1 și 10000",prResetAll:"Revino la prețurile din meniu",prResetQ:"Reveniți la toate prețurile din meniu?",prResetP:"Toate prețurile schimbate vor reveni la cele din meniu.",prChanged:"Prețuri și reduceri schimbate:",prFinal:"cu reducere:",prDisc:"Reducere",prBadD:"Reducerea — de la 0 la 90 %",prGr:"Grame",prBadG:"Grame: un număr sau două cu /, de ex. 250 sau 150/50",prSavedG:"Gramajul salvat — pe site și TV se actualizează imediat",lkTitle:"🔒 Prețurile sunt protejate cu parolă",lkHint:"Introduceți parola pentru prețuri. Accesul se deschide pentru 15 minute sau până ieșiți din această filă.",lkPh:"Parola pentru prețuri",lkBtn:"Deschide",lkBad:"Parolă greșită",lkWait:"Prea multe încercări — așteptați 15 minute",lkUnset:"Parola pentru prețuri nu este setată încă. Adăugați-o în fișierul api/config.php pe hosting, apoi reîncărcați pagina.",lkLock:"🔒 Închide",lkLeft:"Deschis încă",lkMin:"min",lkExp:"Accesul la prețuri s-a închis — introduceți parola din nou",prOk:"Revino",recHint:"Aceste preparate apar pe site în blocul «Recomandăm», în această ordine. Ideal 4–8 preparate. Apăsați ☆ ca să adăugați sau să scoateți.",recNow:"Acum pe site",recAll:"Toate preparatele",recEmpty:"Blocul «Recomandăm» e ascuns — alegeți preparate mai jos.",recReset:"Revino la implicit",recUp:"Mai sus",recDown:"Mai jos",recDel:"Scoate",recSaved:"Salvat — pe site se actualizează imediat",
   s_new:"Nouă",s_accepted:"Acceptată",s_cooking:"Se gătește",s_ready:"Pregătită",s_delivery:"În livrare",s_done:"Finalizată",s_cancelled:"Anulată",
   delivery:"🛵 Livrare",pickup:"🏃 Ridicare",min:"min în urmă",now:"chiar acum",
   a_accept:"✓ Acceptă",a_cook:"🍳 Se gătește",a_cooked:"🍽 Pregătită",rdQ:"În cât timp va fi gata comanda #{n}?",rdP:"Ora ajunge la curieri în Telegram, ca să vină la timp.",rdMin:"min",rdAt:"Gata la",rdGo:"🍳 Se gătește · trimite",rdBack:"Anulează",rdCard:"⏱ Gata la",a_deliv:"🛵 Trimite",a_ready:"✓ Ridicată",a_done:"✓ Livrată",a_cancel:"Anulează",
@@ -272,26 +272,82 @@ const GROUP = { new: ["new"], work: ["accepted", "cooking", "ready", "delivery"]
 function renderAll() {
   if ($("app").classList.contains("hide")) return;
   // не перерисовывать, пока оператор вводит цену
-  const ae = document.activeElement; if ((tab === "price" || tab === "tv") && ae && ae.matches && ae.matches(".pin,#prq,#lkp")) return;
+  const ae = document.activeElement; if ((tab === "price" || tab === "tv" || tab === "hist") && ae && ae.matches && ae.matches(".pin,#prq,#lkp,#hdate")) return;
   const ob = $("openBtn"); ob.className = "open " + (settings.open ? "on" : "off"); ob.textContent = settings.open ? "● " + t("open") : "■ " + t("closed");
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const tod = orders.filter((o) => o.createdAt >= today.getTime() && o.status !== "cancelled");
   const sum = tod.reduce((s, o) => s + (o.total || 0), 0);
   $("stN").textContent = tod.length; $("stS").textContent = sum; $("stA").textContent = tod.length ? Math.round(sum / tod.length) : 0;
   const c = (g) => orders.filter((o) => GROUP[g].includes(o.status)).length;
-  $("tabs").innerHTML = ["new", "work", "done", "stop", "rec", "price", "fb", "tv"].map((k) =>
-    `<button class="tab${tab === k ? " on" : ""}" data-tab="${k}">${t("t_" + k)}${k === "fb" ? (fbOpenN() ? `<span class="cnt" style="background:#d2421b;color:#fff">${fbOpenN()}</span>` : "") : k !== "stop" && k !== "rec" && k !== "price" && k !== "tv" ? `<span class="cnt">${k === "done" ? orders.filter((o) => o.status === "done" && o.createdAt >= today.getTime()).length : c(k)}</span>` : ""}</button>`).join("");
+  $("tabs").innerHTML = ["new", "work", "done", "hist", "stop", "rec", "price", "fb", "tv"].map((k) =>
+    `<button class="tab${tab === k ? " on" : ""}" data-tab="${k}">${t("t_" + k)}${k === "fb" ? (fbOpenN() ? `<span class="cnt" style="background:#d2421b;color:#fff">${fbOpenN()}</span>` : "") : k !== "stop" && k !== "rec" && k !== "price" && k !== "tv" && k !== "hist" ? `<span class="cnt">${k === "done" ? orders.filter((o) => o.status === "done" && o.createdAt >= today.getTime()).length : c(k)}</span>` : ""}</button>`).join("");
   if (tab === "stop") return renderStop();
   if (tab === "rec") return renderRec();
   if (tab === "price") return renderPrice();
   if (tab === "fb") return renderFb();
   if (tab === "tv") return renderTv();
+  if (tab === "hist") return renderHist();
   const list = orders.filter((o) => GROUP[tab].includes(o.status));
   if (tab !== "new") list.sort((a, b) => (tab === "work" ? a.createdAt - b.createdAt : b.updatedAt - a.updatedAt));
   else list.sort((a, b) => a.createdAt - b.createdAt);
   $("list").innerHTML = list.length ? list.map(card).join("") : `<div class="empty">${t(tab === "new" ? "emptyNew" : tab === "work" ? "emptyWork" : "emptyDone")}</div>`;
 }
 function ago(ms) { const m = Math.floor((Date.now() - ms) / 60000); return m < 1 ? t("now") : `${m} ${t("min")}`; }
+/* ---------- история заказов по дням ---------- */
+const dayKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+let hDay = dayKey(new Date()), hData = null, hBusy = false, hFor = "";
+const hRange = (k) => { const [y, m, d] = k.split("-").map(Number); return [new Date(y, m - 1, d).getTime(), new Date(y, m - 1, d + 1).getTime()]; };
+async function loadHist(k) {
+  hDay = k; hData = null; hFor = k; hBusy = true; if (tab === "hist") renderHist();
+  try { const [a, b] = hRange(k); const list = await S.ordersBetween(a, b); if (hFor === k) hData = Array.isArray(list) ? list : []; }
+  catch (e) { if (hFor === k) hData = "err"; }
+  hBusy = false; if (hFor === k && tab === "hist") renderHist(); // напрямую: renderAll ждёт, пока поле даты в фокусе
+}
+const lei = (n) => (Math.round((+n || 0) * 100) / 100).toLocaleString("ru-RU");
+function renderHist() {
+  if (hData === null && !hBusy) { loadHist(hDay); return; }
+  const today = dayKey(new Date()), shift = (n) => { const [a] = hRange(hDay); return dayKey(new Date(a + n * 86400000 + 3600000 * 3)); };
+  const head = `<div class="stop" style="max-width:900px">
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px">
+      <button class="btn x" data-hday="${shift(-1)}">${t("hPrev")}</button>
+      <input id="hdate" type="date" value="${hDay}" max="${today}" class="prq" style="width:auto;margin:0;padding:10px 12px">
+      <button class="btn x" data-hday="${shift(1)}" ${hDay >= today ? "disabled" : ""}>${t("hNext")}</button>
+      ${hDay !== today ? `<button class="btn x" data-hday="${today}">${t("hToday")}</button>` : ""}
+    </div>`;
+  if (hData === null) { $("list").innerHTML = head + `<p style="color:var(--mu)">${t("hLoad")}</p></div>`; return; }
+  if (hData === "err") { $("list").innerHTML = head + `<p style="color:#ff8a65">${t("hErr")}</p></div>`; return; }
+  const all = hData, ok = all.filter((o) => o.status !== "cancelled"), sum = ok.reduce((a, o) => a + (+o.total || 0), 0);
+  const del = ok.filter((o) => o.mode === "delivery").length, canc = all.length - ok.length;
+  const top = {}; ok.forEach((o) => (o.items || []).forEach((i) => { top[i.n] = (top[i.n] || 0) + (+i.q || 0); }));
+  const topL = Object.entries(top).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  const st = (v, l) => `<div class="st"><b>${v}</b><span>${l}</span></div>`;
+  $("list").innerHTML = head + (all.length ? `
+    <div class="stats" style="margin:0 0 6px">${st(ok.length, t("hOrders"))}${st(lei(sum), t("hSum"))}${st(ok.length ? lei(Math.round(sum / ok.length)) : 0, t("hAvg"))}</div>
+    <div class="stats" style="margin:0 0 6px">${st(del, t("hDel"))}${st(ok.length - del, t("hPick"))}${st(canc, t("hCanc"))}</div>
+    <p style="color:var(--mu);font-size:13px;margin:0 0 12px">${t("hNote")}</p>
+    ${topL.length ? `<h3 style="margin:8px 0">${t("hTop")}</h3><div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px">${topL.map(([n, q]) => `<span class="pay" style="display:inline-block">${esc(n)} × ${q}</span>`).join("")}</div>` : ""}
+    <button class="btn y" data-hcsv="1" style="margin-bottom:14px">${t("hCsv")}</button>
+    ${all.map((o) => `<div class="o" style="margin-bottom:10px;${o.status === "cancelled" ? "opacity:.55" : ""}">
+      <div class="oh"><b style="font-size:18px">#${o.num}</b> <span class="badge b-${o.status}">${t("s_" + o.status)}</span>
+        <span class="time" style="margin-left:auto"><b>${hm(o.createdAt)}</b></span></div>
+      <div style="margin:8px 0 4px;font-size:15px">${o.mode === "delivery" ? t("hDeliv") + (o.loc ? " · " + esc(o.loc) : "") + (o.addr ? " · " + esc(o.addr) : "") : t("hPickup")}</div>
+      <div style="font-size:15px">👤 ${esc(o.name || "—")} · 📞 <a href="tel:${esc(o.phone)}" style="color:var(--or)">${esc(o.phone)}</a> · ${t("pays")[o.pay || "cash"] || esc(o.pay)}</div>
+      <div style="color:var(--mu);font-size:14px;margin-top:6px">${(o.items || []).map((i) => `${i.q}× ${esc(i.n)}`).join(", ")}</div>
+      <div style="margin-top:6px;font-weight:800">${lei(o.total)} lei${+o.deliveryFee ? ` <span style="color:var(--mu);font-weight:500">(${t("hDel")} ${lei(o.deliveryFee)})</span>` : ""}</div></div>`).join("")}`
+    : `<div class="empty">${t("hEmpty")}</div>`) + `</div>`;
+}
+function histCsv() {
+  if (!Array.isArray(hData)) return;
+  const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const rows = [["Nr", "Ora", "Status", "Nume", "Telefon", "Tip", "Localitate", "Adresa", "Plata", "Produse", "Livrare, lei", "Total, lei"]].concat(
+    hData.slice().reverse().map((o) => [o.num, hm(o.createdAt), t("s_" + o.status), o.name, o.phone, o.mode === "delivery" ? "livrare" : "ridicare", o.loc || "", o.addr || "",
+      t("pays")[o.pay || "cash"] || o.pay, (o.items || []).map((i) => `${i.q}x ${i.n}`).join("; "), +o.deliveryFee || 0, +o.total || 0]));
+  const csv = "\ufeff" + rows.map((r) => r.map(q).join(";")).join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  a.download = `lgusto-comenzi-${hDay}.csv`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+document.addEventListener("change", (e) => { if (e.target.id === "hdate" && e.target.value) loadHist(e.target.value); });
+
 function hm(ms) { return new Date(ms).toLocaleTimeString("ro-MD", { hour: "2-digit", minute: "2-digit" }); }
 let blocked = [];
 /* ---------- экраны меню (ТВ) ---------- */
@@ -528,6 +584,8 @@ function readyPicker(o) {
 document.addEventListener("click", async (e) => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.lock) { admLeave(); renderAll(); return; }
+  if (b.dataset.hday) { loadHist(b.dataset.hday); return; }
+  if (b.dataset.hcsv) { histCsv(); return; }
   if (b.dataset.tvk && b.dataset.tvp) { const k = b.dataset.tvk, p = b.dataset.tvp, c = tvCfg(k);
     let pages = c.pages.includes(p) ? c.pages.filter((x) => x !== p) : Object.keys(TVS[k].pages).filter((x) => x === p || c.pages.includes(x));
     if (!pages.length) { toast(t("tvNeed")); return; } saveTv(k, { pages }); return; }

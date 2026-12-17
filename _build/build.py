@@ -140,6 +140,14 @@ def _ver(path):
 for p in PAGES.values(): _ver(os.path.join(OUT, p["path"], "index.html"))
 _ver(os.path.join(OUT, "operator", "index.html"))
 
+# 2в) меню для сервера: сервер сам пересчитывает цены и доставку (api/menu.json)
+_d = R.get("delivery", {})
+os.makedirs(os.path.join(OUT, "api"), exist_ok=True)
+json.dump({"prices": {m["id"]: m["price"] for m in MENU},
+           "city": _d.get("city", {}), "other": dict(_d.get("other", {})),
+           "localities": {l["ro"]: l["fee"] for l in _d.get("localities", [])}},
+          open(os.path.join(OUT, "api", "menu.json"), "w", encoding="utf-8"), ensure_ascii=False)
+
 # 3) robots.txt и sitemap.xml
 open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /operator/\nDisallow: /_build/\n\nSitemap: {SITE}/sitemap.xml\n")
 alts = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="{PAGES[l]["url"]}"/>' for l in PAGES) + f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{PAGES["ro"]["url"]}"/>'

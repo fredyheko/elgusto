@@ -121,6 +121,12 @@ window.CATEGORIES = [
   "ru": "Напитки"
  },
  {
+  "id": "bere",
+  "icon": "🍺",
+  "ro": "Bere",
+  "ru": "Пиво"
+ },
+ {
   "id": "sosuri",
   "hidden": true,
   "icon": "🥫",
@@ -1113,6 +1119,74 @@ window.MENU = [
   "price": 65,
   "img": "img/jack-daniels-cola.webp?v=2",
   "g": "330"
+ },
+ {
+  "id": "kozel-cerny",
+  "cat": "bere",
+  "name": "Kozel Černý",
+  "nameRu": "Kozel Чёрный",
+  "ro": "bere neagră, 18+",
+  "ru": "тёмное пиво, 18+",
+  "unit": "ml",
+  "price": 0,
+  "img": "img/kozel-cerny.webp?v=1"
+ },
+ {
+  "id": "kozel-svetly",
+  "cat": "bere",
+  "name": "Kozel Světlý",
+  "nameRu": "Kozel Светлый",
+  "ro": "bere blondă, 18+",
+  "ru": "светлое пиво, 18+",
+  "unit": "ml",
+  "price": 0,
+  "img": "img/kozel-svetly.webp?v=1"
+ },
+ {
+  "id": "stary-melnik",
+  "cat": "bere",
+  "name": "Staryi Melnik",
+  "nameRu": "Старый Мельник",
+  "ro": "bere blondă, din butoiaș, 18+",
+  "ru": "светлое пиво «из бочонка», 18+",
+  "unit": "ml",
+  "price": 0,
+  "img": "img/stary-melnik.webp?v=1",
+  "g": "500"
+ },
+ {
+  "id": "efes-pilsener",
+  "cat": "bere",
+  "name": "Efes Pilsener",
+  "nameRu": "Efes Pilsener",
+  "ro": "bere blondă, 18+",
+  "ru": "светлое пиво, 18+",
+  "unit": "ml",
+  "price": 0,
+  "img": "img/efes-pilsener.webp?v=1"
+ },
+ {
+  "id": "corona-extra",
+  "cat": "bere",
+  "name": "Corona Extra",
+  "nameRu": "Corona Extra",
+  "ro": "bere blondă, 18+",
+  "ru": "светлое пиво, 18+",
+  "unit": "ml",
+  "price": 0,
+  "img": "img/corona-extra.webp?v=1",
+  "g": "355"
+ },
+ {
+  "id": "chisinau-blonda",
+  "cat": "bere",
+  "name": "Chișinău Blondă",
+  "nameRu": "Chișinău Blondă",
+  "ro": "bere blondă, 18+",
+  "ru": "светлое пиво, 18+",
+  "unit": "ml",
+  "price": 0,
+  "img": "img/chisinau-blonda.webp?v=1"
  },
  {
   "id": "sos-usturoi",

@@ -506,7 +506,7 @@
 </div>
 
 <noscript><div class="closed show">Pentru comandă online activați JavaScript sau sunați: <a href="tel:+37360465059">060 46 50 59</a></div></noscript>
-<script src="js/config.js?v=51d40600"></script>
+<script src="js/config.js?v=cee22324"></script>
 <script type="module">
 import * as S from "./js/store.js?v=9b83c6bf";
 const BASE = document.documentElement.dataset.base || "";
@@ -636,7 +636,7 @@ window.setLang = function (l) {
 /* ---------- меню ---------- */
 // Блюда с вариантами (grp): одна карточка, выбор варианта — кнопками
 const SEL = {};
-const grpItems = (g) => MENU.filter((x) => x.grp === g);
+const grpItems = (g) => MENU.filter((x) => x.grp === g && +x.price > 0);
 function cardHtml(m, hit) {
   if (m.grp) return grpCard(m);
   const ok = avail(m.id), ing = L === "ru" ? m.ru : m.ro;
@@ -661,10 +661,13 @@ window.setVar = function (g, id) {
   SEL[g] = id;
   document.querySelectorAll(`.card[data-grp="${g}"]`).forEach((c) => { const t_ = document.createElement("div"); t_.innerHTML = grpCard(BY[id]); c.replaceWith(t_.firstElementChild); });
 };
-const catCards = (cid) => { const seen = new Set(); return MENU.filter((m) => m.cat === cid).filter((m) => !m.grp || (!seen.has(m.grp) && seen.add(m.grp))).map((m) => cardHtml(m, 0)).join(""); };
+// блюдо без цены (цену ещё не поставили в операторской) на сайте не показываем
+const onSale = (m) => +m.price > 0;
+const visCats = () => CATS.filter((c) => MENU.some((m) => m.cat === c.id && onSale(m)));
+const catCards = (cid) => { const seen = new Set(); return MENU.filter((m) => m.cat === cid && onSale(m)).filter((m) => !m.grp || (!seen.has(m.grp) && seen.add(m.grp))).map((m) => cardHtml(m, 0)).join(""); };
 function render() {
-  $("tabs").innerHTML = CATS.map((c, i) => `<button class="tab${i ? "" : " on"}" onclick="go('${c.id}')">${c.icon} ${t("cats")[c.id]}</button>`).join("");
-  $("menu").innerHTML = CATS.map((c) => `<section class="sec" id="s-${c.id}"><h2>${t("cats")[c.id]}</h2><div class="grid">${catCards(c.id)}</div></section>`).join("");
+  $("tabs").innerHTML = visCats().map((c, i) => `<button class="tab${i ? "" : " on"}" onclick="go('${c.id}')">${c.icon} ${t("cats")[c.id]}</button>`).join("");
+  $("menu").innerHTML = visCats().map((c) => `<section class="sec" id="s-${c.id}"><h2>${t("cats")[c.id]}</h2><div class="grid">${catCards(c.id)}</div></section>`).join("");
 }
 function extras() {
   const withImg = MENU.filter((m) => m.img);
@@ -687,9 +690,9 @@ function fixSticky() { $("tabs").style.top = document.querySelector("header").of
 window.go = function (id) { const el = $("s-" + id); if (!el) return; scrollTo({ top: el.getBoundingClientRect().top + scrollY - hdrH() - $("tabs").offsetHeight - 8, behavior: "smooth" }); };
 let tick = 0;
 addEventListener("scroll", () => { if (tick) return; tick = 1; requestAnimationFrame(() => { tick = 0;
-  const lim = hdrH() + $("tabs").offsetHeight + 20; let cur = CATS[0].id;
-  CATS.forEach((c) => { const el = $("s-" + c.id); if (el && el.getBoundingClientRect().top <= lim) cur = c.id; });
-  document.querySelectorAll(".tab").forEach((b, i) => { const on = CATS[i].id === cur; if (on && !b.classList.contains("on")) { b.classList.add("on"); $("tabs").scrollTo({ left: b.offsetLeft - $("tabs").clientWidth / 2 + b.offsetWidth / 2, behavior: "smooth" }); } else if (!on) b.classList.remove("on"); }); }); }, { passive: true });
+  const VC = visCats(); const lim = hdrH() + $("tabs").offsetHeight + 20; let cur = VC[0].id;
+  VC.forEach((c) => { const el = $("s-" + c.id); if (el && el.getBoundingClientRect().top <= lim) cur = c.id; });
+  document.querySelectorAll(".tab").forEach((b, i) => { const on = VC[i] && VC[i].id === cur; if (on && !b.classList.contains("on")) { b.classList.add("on"); $("tabs").scrollTo({ left: b.offsetLeft - $("tabs").clientWidth / 2 + b.offsetWidth / 2, behavior: "smooth" }); } else if (!on) b.classList.remove("on"); }); }); }, { passive: true });
 addEventListener("resize", fixSticky);
 
 /* ---------- корзина ---------- */
@@ -710,6 +713,7 @@ function flyToCart(b) {
   } catch (e) {}
 }
 window.add = function (k, b) {
+  if (!BY[k] || !(+BY[k].price > 0)) return; // без цены в корзину не кладём
   if (!avail(k)) return;
   flyToCart(b);
   cart[k] = (cart[k] || 0) + 1; saveCart();

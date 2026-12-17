@@ -11,7 +11,7 @@ cfg = subprocess.run(["node", "-e", "global.window={};global.location={hostname:
 CFG = json.loads(cfg); R, CATS, MENU = CFG["R"], CFG["C"], CFG["M"]
 tel = "+373" + re.sub(r"\D", "", R["phone"]).lstrip("0")
 h0, h1 = R["hours"][0]
-prices = [m["price"] for m in MENU if m["cat"] != "sosuri"]
+prices = [m["price"] for m in MENU if m["cat"] != "sosuri" and m["price"] > 0]
 
 PAGES = {
  "ro": dict(path="", B="", url=SITE + "/", locale="ro_MD",
@@ -32,7 +32,7 @@ def ld(lang):
                     "offers": {"@type": "Offer", "price": m["price"], "priceCurrency": "MDL"}},
                     **({"description": m[lang]} if m[lang] else {}),
                     **({"image": SITE + "/" + m["img"]} if m.get("img") else {}))
-                  for m in MENU if m["cat"] == c["id"]]} for c in CATS]}
+                  for m in MENU if m["cat"] == c["id"] and m["price"] > 0]} for c in CATS if any(m["cat"] == c["id"] and m["price"] > 0 for m in MENU)]}
     return {"@context": "https://schema.org", "@type": ["Restaurant", "FastFoodRestaurant"], "@id": SITE + "/#restaurant",
         "name": "L'Gusto", "alternateName": "L'Gusto express food", "url": p["url"], "inLanguage": lang,
         "image": SITE + "/img/og.jpg?v=2", "logo": SITE + "/icons/icon-512.png", "telephone": tel, "sameAs": [u for u in [R.get("facebook"), R.get("instagram"), R.get("tiktok")] if u],
